@@ -1,6 +1,8 @@
 # JAES · Augmented Auditory Reality
 
-Working copy of [Brian Lahr’s interactive companion](https://brianlahr.github.io/my-portfolio/jaes-aar/) for the study by Carlet, Lahr, Pepino and Borges. The [original site source](https://github.com/BrianLahr/my-portfolio/tree/main/jaes-aar) remains separate.
+[Open the supplementary site](https://joaocolombari.github.io/jaes-aar/)
+
+Adapted from [Brian Lahr’s interactive companion](https://brianlahr.github.io/my-portfolio/jaes-aar/) for the study by Carlet, Lahr, Pepino and Borges. The [original site source](https://github.com/BrianLahr/my-portfolio/tree/main/jaes-aar) remains separate.
 
 Read [Supplementary methods and results](SUPPLEMENT.md) for the speaker partitions, evaluation conditions and earlier experiments.
 

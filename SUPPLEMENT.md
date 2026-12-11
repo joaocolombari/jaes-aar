@@ -1,6 +1,6 @@
 # Supplementary methods and results
 
-[Interactive listening demonstration](https://brianlahr.github.io/my-portfolio/jaes-aar/) · [Network results](network_results.csv) · [Numerical precision](network_quantization.csv)
+[Interactive listening demonstration](https://joaocolombari.github.io/jaes-aar/) · [Network results](network_results.csv) · [Numerical precision](network_quantization.csv)
 
 ## S1. Speech material and speaker allocation
 
