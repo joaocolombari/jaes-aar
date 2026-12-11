@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="A JAES study companion from GMETA Audio: direct sound plus delayed, attention-weighted reinforcement, with MBSTOI predictions and a binaural listening demonstration on the Tiresias platform.">
-<meta name="author" content="Brian Lahr and João Colombari Carlet">
+<meta name="author" content="João V. C. Carlet, Brian N. A. R. Lahr, Vinicius M. Pepino and Ben-Hur V. Borges">
 <meta property="og:title" content="Directional reinforcement in augmented auditory reality">
 <meta property="og:description" content="Direct sound, delayed reinforcement, and head-orientation attention in a binaural listening demonstration from GMETA Audio.">
 <meta property="og:type" content="article">
@@ -40,7 +40,7 @@
   <section class="hero wrap" aria-labelledby="page-title">
     <p class="kicker">GMETA Audio · Tiresias platform</p>
     <h1 id="page-title">Directional reinforcement in augmented auditory reality</h1>
-    <p class="byline">Brian Lahr and João Colombari Carlet</p>
+    <p class="byline">João V. C. Carlet, Brian N. A. R. Lahr, Vinicius M. Pepino and Ben-Hur V. Borges</p>
     <p class="affiliation">Universidade de São Paulo · São Carlos, Brazil</p>
     <p class="lede">A hearing device can reinforce the talker you face while leaving the direct sound untouched. This page explains the model, lets you hear the two signal paths, and presents selected MBSTOI predictions from the JAES study: a delayed target estimate, gains up to 20 dB, and an attention width close to 0.4 of the angular source separation.</p>
     <p class="context">Work from GMETA Audio, developed on the open Tiresias hearing-aid platform. JAES special issue on audio for extended reality, 2026.</p>
@@ -327,7 +327,7 @@
         <p>In a fixed scene, B plays <em>d</em>[n] + (g − 1) <em>z</em>[n − D], where <em>d</em> is the direct binaural mixture, <em>z</em> the target estimate (the isolated target for the oracle), <em>D</em> the selected reinforcement delay, and g = 10<sup>G/20</sup>. The direct term is never delayed.</p>
         <p>In free placement, each isolated source j receives its own excess gain g<sub>j</sub> − 1 = 10<sup>G a<sub>j</sub>/20</sup> − 1; the reinforcement is the sum of the delayed isolated images. When the sources coincide, both receive full gain only if the head faces them, using the zero-width limit. The free scene uses the oracle for every pose; the six trained networks are used only in the fixed pre-rendered scenes.</p>
         <p>Playback uses 45 ms crossfades for scene, model, pose, delay, and seek changes, and ramped wet gains for A/B and gain changes. The voices are CMU Flite (SLT and RMS); binaural filtering uses the normal-pinna KEMAR measurements of Bill Gardner and Keith Martin, MIT Media Lab, 1994. The REF models retain their stored blocking filters. The safety limiter is a fixed −2 dBFS stage after the bus.</p>
-        <p>This companion was prepared by Brian Lahr and João Colombari Carlet. The identity follows the Tiresias project, a GMETA Audio platform at the Universidade de São Paulo.</p>
+        <p>The study is by João V. C. Carlet, Brian N. A. R. Lahr, Vinicius M. Pepino and Ben-Hur V. Borges. João V. C. Carlet and Brian N. A. R. Lahr prepared the interactive companion. The identity follows the Tiresias project, a GMETA Audio platform at the Universidade de São Paulo.</p>
       </div>
     </details>
   </section>
