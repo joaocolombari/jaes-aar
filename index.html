@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="A JAES study companion from GMETA Audio: direct sound plus delayed, attention-weighted reinforcement, with MBSTOI predictions and a binaural listening demonstration on the Tiresias platform.">
 <meta name="author" content="João V. C. Carlet, Brian N. A. R. Lahr, Vinicius M. Pepino and Ben-Hur V. Borges">
-<meta property="og:title" content="Directional reinforcement in augmented auditory reality">
+<meta property="og:title" content="Head-Controlled Binaural Speech Enhancement in Augmented Auditory Reality">
 <meta property="og:description" content="Direct sound, delayed reinforcement, and head-orientation attention in a binaural listening demonstration from GMETA Audio.">
 <meta property="og:type" content="article">
 <link rel="icon" href="https://brianlahr.github.io/my-portfolio/jaes-aar/media/tiresias-icon-full.png" type="image/png">
-<title>Directional reinforcement in augmented auditory reality · Tiresias · GMETA Audio</title>
+<title>Head-Controlled Binaural Speech Enhancement in Augmented Auditory Reality · Tiresias · GMETA Audio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -39,7 +39,7 @@
 <main id="main">
   <section class="hero wrap" aria-labelledby="page-title">
     <p class="kicker">GMETA Audio · Tiresias platform</p>
-    <h1 id="page-title">Directional reinforcement in augmented auditory reality</h1>
+    <h1 id="page-title">Head-Controlled Binaural Speech Enhancement in Augmented Auditory Reality</h1>
     <p class="byline">João V. C. Carlet, Brian N. A. R. Lahr, Vinicius M. Pepino and Ben-Hur V. Borges</p>
     <p class="affiliation">Universidade de São Paulo · São Carlos, Brazil</p>
     <p class="lede">A hearing device can reinforce the talker you face while leaving the direct sound untouched. This page explains the model, lets you hear the two signal paths, and presents selected MBSTOI predictions from the JAES study: a delayed target estimate, gains up to 20 dB, and an attention width close to 0.4 of the angular source separation.</p>
@@ -243,18 +243,19 @@
       <article class="result">
         <header class="result-head">
           <p class="fig-number">Figure 4</p>
-          <h3>Real causal separators inside the attention law</h3>
-          <p>The six causal networks were evaluated with the head on the target and the analytical attention law. They remain below the ORACLE0 curve and become less effective at large separations; panel (b) places each network on the leakage axis and labels its delivery delay <em>D</em>. These are fixed, head-on-target conditions, which is why the demonstration does not rotate the trained networks.</p>
+          <h3>Speech separation with the listener facing the target</h3>
+          <p>We compared a conventional spatial mask at three window lengths with six causal neural networks. Increasing the window length improved the equivalent SDR of the mask but also delayed the reinforcement. At 17.41 ms, mean MBSTOI fell below that of the unprocessed mixture.</p>
         </header>
         <figure class="figure">
-          <a href="https://brianlahr.github.io/my-portfolio/jaes-aar/media/fig08_networks.png" target="_blank" rel="noopener" aria-label="Open Figure 4 at full resolution">
-            <img src="https://brianlahr.github.io/my-portfolio/jaes-aar/media/fig08_networks.png" alt="Two panels. Left: predicted delta MBSTOI across angular separation for six causal networks and the zero-delay oracle curve. Right: each network's mean benefit plotted against its equivalent leakage SDR, with delivery delays in the legend." width="2523" height="943" loading="lazy">
+          <a href="figures/fig08_networks_with_mask_unproc.png">
+            <img src="figures/fig08_networks_with_mask_unproc.png" alt="Mean change in MBSTOI over angular separation for the mask, six networks and perfect separation without delay." loading="lazy">
+          </a>
+          <a href="figures/fig08_networks_with_mask_leakage.png">
+            <img src="figures/fig08_networks_with_mask_leakage.png" alt="Mean change in MBSTOI versus equivalent SDR, with delivery delays in samples." loading="lazy">
           </a>
           <figcaption>
-            <p class="fig-number">Figure 4</p>
-            <p class="fig-title">Real causal separators in the fixed-geometry evaluation.</p>
-            <p>G = 20 dB, head on target, analytical σ, fp32. (a) ΔMBSTOI versus unprocessed across angular separation, with ORACLE0 as the dashed reference. (b) Each network on the leakage axis of Figure 3, with its delivery delay D in samples. Bands are ±1 SEM across six EARS dyads (regular style, 4 s, MMHR KEMAR HRIRs). No free head rotation is evaluated here.</p>
-            <p class="fig-source">Source: <a href="https://github.com/joaocolombari/tiresias_aar_benchmark/blob/4be6c28f5015fdd5a53d07fab09f487bfedb393d/results/jaes-2026-12-10/paper_figures/fig08_networks.png"><code>fig08_networks.png</code></a> and <a href="https://github.com/joaocolombari/tiresias_aar_benchmark/blob/4be6c28f5015fdd5a53d07fab09f487bfedb393d/results/jaes-2026-12-10/networks/network_scores.csv"><code>network_scores.csv</code></a>. Run 383ae15, model submodule 8a3dfd5, results commit 4be6c28. Prediction, not a listening test. <a href="https://brianlahr.github.io/my-portfolio/jaes-aar/media/fig08_networks.png" target="_blank" rel="noopener">Full-resolution figure</a>.</p>
+            <p>Fig. 6 of the paper and Fig. S6. Peak gain of 20 dB, MASK in FP64 and networks in FP32. The solid gray curve represents symmetric leakage without reinforcement delay. Shading and error bars indicate ±1 SEM across six pairs of talkers.</p>
+            <p class="fig-source"><a href="network_results.csv">Separator scores (CSV)</a></p>
           </figcaption>
         </figure>
       </article>
@@ -265,7 +266,23 @@
     <div class="section-head">
       <p class="kicker">Methods and material</p>
       <h2 id="methods-title">Conditions, limits, and sources</h2>
-      <p><a href="SUPPLEMENT.md">Supplementary methods and results (Markdown)</a> · <a href="network_results.csv" download>Network scores (CSV)</a> · <a href="network_quantization.csv" download>Precision comparison (CSV)</a></p>
+      <p><a href="SUPPLEMENT.md">Supplementary methods and results (Markdown)</a> · <a href="network_results.csv" download>Separator scores (CSV)</a> · <a href="network_quantization.csv" download>Precision comparison (CSV)</a></p>
+      <details id="oracle">
+        <summary>S5. Comparison with perfect separation without delay (Figs. S1–S3)</summary>
+        <p>Each curve shows the mean change from perfect separation without reinforcement delay (ORACLE₀) at a peak gain of 20 dB. Shaded areas indicate ±1 SEM across six pairs of talkers.</p>
+        <figure class="figure">
+          <a href="figures/fig05_estimate_delay_oracle0.pdf"><img src="figures/fig05_estimate_delay_oracle0.png" loading="lazy" alt="Fig. S1. Effect of reinforcement delay on MBSTOI with perfect separation at 10°, 90° and 180° (Fig. 4 of the paper). Open PDF."></a>
+          <figcaption>Fig. S1. Effect of reinforcement delay on MBSTOI with perfect separation at 10°, 90° and 180° (Fig. 4 of the paper).</figcaption>
+        </figure>
+        <figure class="figure">
+          <a href="figures/fig03_separator_sdr_oracle0.pdf"><img src="figures/fig03_separator_sdr_oracle0.png" loading="lazy" alt="Fig. S2. Effect of symmetric leakage on MBSTOI at the same three separations with no reinforcement delay (Fig. 4). Open PDF."></a>
+          <figcaption>Fig. S2. Effect of symmetric leakage on MBSTOI at the same three separations with no reinforcement delay (Fig. 4).</figcaption>
+        </figure>
+        <figure class="figure">
+          <a href="figures/fig06_haspi_separator_sdr_oracle0.pdf"><img src="figures/fig06_haspi_separator_sdr_oracle0.png" loading="lazy" alt="Fig. S3. Effect of symmetric leakage on HASPI averaged over five separations with no reinforcement delay, before (left) and after (right) level matching (Fig. 5). Open PDF."></a>
+          <figcaption>Fig. S3. Effect of symmetric leakage on HASPI averaged over five separations with no reinforcement delay, before (left) and after (right) level matching (Fig. 5).</figcaption>
+        </figure>
+      </details>
       <p class="section-lede">The page keeps the article's computational scope explicit. The listening demonstration is an illustration of the signal paths; it is not the perceptual experiment.</p>
     </div>
 
@@ -339,7 +356,7 @@
       <img src="https://brianlahr.github.io/my-portfolio/jaes-aar/media/tiresias-icon-full.png" alt="" width="28" height="28">
       <span><strong>Tiresias</strong> · GMETA Audio</span>
     </div>
-    <p>Directional reinforcement in augmented auditory reality · 2026</p>
+    <p>Head-Controlled Binaural Speech Enhancement in Augmented Auditory Reality · 2026</p>
   </div>
 </footer>
 </body>
