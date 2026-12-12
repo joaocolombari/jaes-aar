@@ -29,9 +29,31 @@ HASPI was evaluated in FP32, FP16 and INT8 at zero offset for 30°, 60°, 90°, 
 
 We evaluated the conventional spatial mask in FP64 on the same scenes using windows of 64, 128 and 512 samples. Its templates correspond to 0° for A and the actual direction of B. The three configurations add 1,242 MBSTOI and 486 HASPI records. No inference times were measured for MASK.
 
+Each MASK frame uses one window and a 50% hop, so the delivery delays are 96, 192 and 768 samples. The posterior probability of A in each bin is smoothed recursively across frames, p(t) = c·p(t−1) + (1 − c)·p̂(t), with c = 0.5 per 256-sample hop. For a hop of h samples, the coefficient was rescaled to c^(h/256) so that the time constant remained 256/ln 2 ≈ 369 samples (8.4 ms). The memory of MASK therefore extends beyond the single frame listed in Table 1 of the paper.
+
 [Fig. S4 (PDF)](figures/fig08_networks_with_mask_unproc.pdf) shows the mean change in MBSTOI relative to the unprocessed mixture at each angular separation. The listener faces A at a peak gain of 20 dB. Shaded areas indicate ±1 SEM across six pairs of talkers. The dashed line represents perfect separation without delay.
 
 HASPI internally aligns the signals for all configurations. Level matching controls for overall amplification. Neither procedure removes spectral changes due to superposition. Delayed oracle rows in the CSV contain MBSTOI only. The ideal HASPI reference uses zero delay.
+
+### HASPI and the delivery delay
+
+HASPI version 2 first aligns the whole processed signal with the reference and then aligns the envelope in each auditory band within ±100 ms. At G = 20 dB the delayed reinforcement predominates over the direct sound, so the alignment compensates most of the delivery delay. ΔHASPI therefore follows the quality of the estimates rather than their delay. For MASK, increasing the window from 64 to 512 samples raised the median equivalent SDR from 4.7 to 8.9 dB. Over the same range, the mean level-matched ΔHASPI for N3 increased from 0.079 to 0.288, whereas the mean ΔMBSTOI decreased from +0.024 to −0.214. ΔMBSTOI is evaluated against the time reference of the direct sound (Sec. S8). The HASPI values for MASK-N128 and MASK-N512 should be read as measures of separation quality, not of the benefit expected with their delays. The same applies, to a much smaller extent, to the networks (D = 24 or 96 samples). At those delays, ORACLE<sub>D</sub> lost only 0.001 to 0.017 in mean MBSTOI relative to ORACLE<sub>0</sub>.
+
+### Paired comparisons between networks
+
+Differences in mean ΔMBSTOI (FP32, δ = 0°, G = 20 dB) between networks, calculated within each pair of talkers. We report the mean ± one standard error of the paired differences across six pairs and the number of pairs in which the difference was positive.
+
+| Comparison | Mean difference | Positive pairs |
+|---|---:|---:|
+| SMALL-REF-L16 − NET-RAW | +0.004 ± 0.003 | 5/6 |
+| SMALL-RAW-L16 − NET-RAW | +0.003 ± 0.003 | 5/6 |
+| SMALL-REF-L16 − SMALL-RAW-L16 | +0.001 ± 0.000 | 6/6 |
+| SMALL-RAW-L16 − SMALL-RAW | +0.012 ± 0.003 | 6/6 |
+| NET-RAW − SMALL-RAW | +0.009 ± 0.001 | 6/6 |
+| SMALL-RAW-JIT4 − SMALL-RAW | −0.008 ± 0.001 | 0/6 |
+| SMALL-REF-JIT4-L16 − SMALL-REF-L16 | −0.004 ± 0.001 | 0/6 |
+
+The three networks with the highest means (SMALL-REF-L16, SMALL-RAW-L16 and NET-RAW) differed by less than about one standard error of their paired differences. Shortening the window of SMALL-RAW increased the improvement in every pair. Adding the spatial reference produced a consistent but negligible change. Training with angular deviations cost a few thousandths with the listener facing A.
 
 ### Target displacement
 
@@ -66,23 +88,21 @@ The preregistered neural comparisons used p090–p095 at all offsets and p096–
 
 The interactive demonstration uses synthetic speech and MIT KEMAR responses. The fixed network examples illustrate specific listening conditions. The offset preset maintains a 60° separation, whereas S2 moves A toward a stationary B. The free placement mode uses ideal source images. The examples do not reproduce the EARS trials or provide listener validation.
 
-## S5. Comparison with perfect separation without delay
+## S5. Boundary conditions of Figs. 4 and 5
 
-Each curve shows the mean change from perfect separation without reinforcement delay (ORACLE₀) at a peak gain of 20 dB. Shaded areas indicate ±1 SEM across six pairs of talkers.
+Figs. S1 and S2 show the two boundary conditions of Fig. 4 of the paper at 10°, 90° and 180°, at a peak gain of 20 dB. Panels (a) give the change relative to the unprocessed mixture (UNPROC). Panels (b) give the change relative to perfect separation without reinforcement delay (ORACLE₀). Shaded areas indicate ±1 SEM across six pairs of talkers.
 
-[Fig. S1 (PDF)](figures/fig05_estimate_delay_oracle0.pdf). Effect of reinforcement delay on MBSTOI with perfect separation at 10°, 90° and 180° (Fig. 4 of the paper).
+Fig. S1. Effect of reinforcement delay on MBSTOI with perfect separation: [(a) vs. UNPROC (PDF)](figures/fig05_estimate_delay_unproc.pdf), [(b) vs. ORACLE₀ (PDF)](figures/fig05_estimate_delay_oracle0.pdf).
 
-[Fig. S2 (PDF)](figures/fig03_separator_sdr_oracle0.pdf). Effect of symmetric leakage on MBSTOI at the same three separations with no reinforcement delay (Fig. 4).
+Fig. S2. Effect of symmetric leakage on MBSTOI with no reinforcement delay: [(a) vs. UNPROC (PDF)](figures/fig03_separator_sdr_unproc.pdf), [(b) vs. ORACLE₀ (PDF)](figures/fig03_separator_sdr_oracle0.pdf).
 
-[Fig. S3 (PDF)](figures/fig06_haspi_separator_sdr_oracle0.pdf). Effect of symmetric leakage on HASPI averaged over five separations with no reinforcement delay, before (left) and after (right) level matching (Fig. 5).
-
-[Fig. S7 (PDF)](figures/fig05_estimate_delay_unproc.pdf) shows the change relative to UNPROC with perfect separation. [Fig. S5 (PDF)](figures/fig03_separator_sdr_unproc.pdf) shows the corresponding change with symmetric leakage and no delay. These are the two boundary conditions of Fig. 4 of the paper. Shading indicates ±1 SEM across six pairs.
+[Fig. S3 (PDF)](figures/fig06_haspi_separator_sdr_oracle0.pdf). Effect of symmetric leakage on HASPI relative to ORACLE₀, averaged over five separations with no reinforcement delay, before (left) and after (right) level matching. Fig. 5 of the paper gives the change relative to UNPROC.
 
 ## S6. Equivalent SDR and comparison with symmetric leakage
 
 We fitted the estimate of A at each ear to a linear combination of the two clean contributions delayed by the separator's delivery delay. Let a and b denote the least-squares coefficients of A and B. For each ear we calculated the squared ratio (b/a)² and the ratio of residual energy to the energy of the fitted signal. For each ratio separately, we averaged its value in decibels across ears. We converted both averages back to linear units, added them and expressed the reciprocal in decibels. Under symmetric leakage, a = 1, b = κ and the residual vanishes, giving −20 log₁₀ κ dB.
 
-[Fig. S6 (PDF)](figures/fig08_networks_with_mask_leakage.pdf) compares the spatial mask (FP64) and networks (FP32) at their nominal delays with symmetric leakage at zero delay. We retained the 11 separations common to both experiments, excluding 30° from the 12 separations in Table 2. We computed the median equivalent SDR and mean change in MBSTOI within each pair before taking the median and mean, respectively, across pairs. Error bars indicate ±1 SEM. The difference from the simulated curve includes the effect of delay as well as differences in the nature of the estimation errors.
+[Fig. S5 (PDF)](figures/fig08_networks_with_mask_leakage.pdf) compares the spatial mask (FP64) and networks (FP32) at their nominal delays with symmetric leakage at zero delay. We retained the 11 separations common to both experiments, excluding 30° from the 12 separations in Table 2. We computed the median equivalent SDR and mean change in MBSTOI within each pair before taking the median and mean, respectively, across pairs. Error bars indicate ±1 SEM. The difference from the simulated curve includes the effect of delay as well as differences in the nature of the estimation errors.
 
 ## S7. Gaussian width, spatial reference and training
 
@@ -108,3 +128,37 @@ where the two 307-sample impulse responses correspond to the frontal direction. 
 During training, B was more than 10° from the frontal direction and the input TIR was drawn uniformly between −5 and 5 dB. We used AdamW with an initial learning rate of 0.001, batches of eight mixtures and 1,000 updates per epoch. We retained the checkpoint with the lowest validation loss over 60 epochs. Each training target was delayed by D samples.
 
 For timing, we ran each ONNX model on a 4-s binaural noise signal in a single call to ONNX Runtime on one AMD x86-64 CPU thread. We divided the median execution time after one warm-up by the signal duration. The [precision comparison](network_quantization.csv) includes all FP16 measurements.
+
+## S8. Reinforcement delay, peak gain and the time reference of MBSTOI
+
+The clean reference retains the timing of the direct sound (Sec. 2.2 of the paper), since the direct sound determines when each talker is heard in an acoustically open device. A delayed reinforcement presented alone is therefore penalized even though no comb filtering can occur. To separate the two effects, we compared each peak gain with the reinforcement alone at G = 20 dB, that is, without the direct sound.
+
+Reduction in mean ΔMBSTOI relative to τ = 0 with perfect separation (Fig. 3 of the paper, left). Means over 18 separations within each pair of talkers, then mean ± one standard error across six pairs.
+
+| τ (ms) | G = 6 dB | G = 10 dB | G = 15 dB | G = 20 dB | Reinforcement alone |
+|---:|---:|---:|---:|---:|---:|
+| 1.45 | −0.119 ± 0.009 | −0.051 ± 0.003 | −0.018 ± 0.000 | −0.009 ± 0.001 | −0.008 ± 0.001 |
+| 2.18 | −0.156 ± 0.012 | −0.067 ± 0.004 | −0.028 ± 0.001 | −0.018 ± 0.002 | −0.017 ± 0.002 |
+| 4.35 | −0.128 ± 0.005 | −0.088 ± 0.003 | −0.061 ± 0.006 | −0.056 ± 0.007 | −0.059 ± 0.006 |
+| 5.80 | −0.151 ± 0.009 | −0.122 ± 0.005 | −0.093 ± 0.009 | −0.088 ± 0.010 | −0.093 ± 0.009 |
+| 8.71 | −0.179 ± 0.011 | −0.177 ± 0.010 | −0.159 ± 0.015 | −0.156 ± 0.016 | −0.166 ± 0.015 |
+| 11.61 | −0.185 ± 0.008 | −0.216 ± 0.014 | −0.219 ± 0.020 | −0.224 ± 0.022 | −0.239 ± 0.020 |
+| 17.41 | −0.210 ± 0.006 | −0.291 ± 0.023 | −0.324 ± 0.032 | −0.338 ± 0.034 | −0.360 ± 0.033 |
+
+At G = 20 dB, the reinforcement alone reproduced the reduction to within 0.022 at every delay. At this gain, most of the decrease therefore reflects the time difference between the reinforcement and the reference. At G = 6 dB, by contrast, the direct sound accounted for most of the reduction at short delays (0.119 vs. 0.008 at 1.45 ms), consistent with comb filtering between contributions of comparable level.
+
+Mean ΔMBSTOI relative to UNPROC with symmetric leakage and no reinforcement delay (Fig. 3 of the paper, right), averaged as above.
+
+| Leakage SDR (dB) | G = 6 dB | G = 10 dB | G = 15 dB | G = 20 dB | Reinforcement alone |
+|---:|---:|---:|---:|---:|---:|
+| ∞ | +0.103 ± 0.012 | +0.150 ± 0.019 | +0.190 ± 0.025 | +0.215 ± 0.029 | +0.249 ± 0.034 |
+| 40 | +0.102 ± 0.012 | +0.149 ± 0.018 | +0.188 ± 0.025 | +0.212 ± 0.029 | +0.245 ± 0.034 |
+| 30 | +0.100 ± 0.011 | +0.145 ± 0.018 | +0.182 ± 0.024 | +0.206 ± 0.028 | +0.237 ± 0.032 |
+| 20 | +0.092 ± 0.011 | +0.132 ± 0.016 | +0.166 ± 0.021 | +0.187 ± 0.024 | +0.215 ± 0.029 |
+| 10 | +0.067 ± 0.008 | +0.096 ± 0.011 | +0.120 ± 0.014 | +0.134 ± 0.016 | +0.152 ± 0.019 |
+| 7.5 | +0.056 ± 0.006 | +0.080 ± 0.009 | +0.099 ± 0.011 | +0.110 ± 0.013 | +0.124 ± 0.015 |
+| 5 | +0.042 ± 0.005 | +0.059 ± 0.007 | +0.072 ± 0.008 | +0.080 ± 0.009 | +0.090 ± 0.010 |
+| 2.5 | +0.023 ± 0.003 | +0.032 ± 0.004 | +0.039 ± 0.004 | +0.044 ± 0.005 | +0.049 ± 0.005 |
+| 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
+
+At 0 dB both VSOs contain the same mixture, so the output equals the unprocessed mixture scaled by a common gain.
