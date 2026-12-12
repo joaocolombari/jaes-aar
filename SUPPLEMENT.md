@@ -29,6 +29,10 @@ HASPI was evaluated in FP32, FP16 and INT8 at zero offset for 30°, 60°, 90°, 
 
 We evaluated the conventional spatial mask in FP64 on the same scenes using windows of 64, 128 and 512 samples. Its templates correspond to 0° for A and the actual direction of B. The three configurations add 1,242 MBSTOI and 486 HASPI records. No inference times were measured for MASK.
 
+[Fig. S4 (PDF)](figures/fig08_networks_with_mask_unproc.pdf) shows the mean change in MBSTOI relative to the unprocessed mixture at each angular separation. The listener faces A at a peak gain of 20 dB. Shaded areas indicate ±1 SEM across six pairs of talkers. The dashed line represents perfect separation without delay.
+
+HASPI internally aligns the signals for all configurations. Level matching controls for overall amplification. Neither procedure removes spectral changes due to superposition. Delayed oracle rows in the CSV contain MBSTOI only. The ideal HASPI reference uses zero delay.
+
 ### Target displacement
 
 Mean ΔMBSTOI ± one standard error across six pairs of talkers at G = 20 dB. We averaged the 23 placements of B within each pair. The networks ran in FP32. D is the reinforcement delay in samples at 44.1 kHz. The oracle rows give the scores for perfect separation at the indicated delay.
@@ -72,7 +76,7 @@ Each curve shows the mean change from perfect separation without reinforcement d
 
 [Fig. S3 (PDF)](figures/fig06_haspi_separator_sdr_oracle0.pdf). Effect of symmetric leakage on HASPI averaged over five separations with no reinforcement delay, before (left) and after (right) level matching (Fig. 5).
 
-[Fig. S4 (PDF)](figures/fig05_estimate_delay_unproc.pdf) shows the change relative to UNPROC with perfect separation. [Fig. S5 (PDF)](figures/fig03_separator_sdr_unproc.pdf) shows the corresponding change with symmetric leakage and no delay. These are the two boundary conditions of Fig. 4 of the paper. Shading indicates ±1 SEM across six pairs.
+[Fig. S7 (PDF)](figures/fig05_estimate_delay_unproc.pdf) shows the change relative to UNPROC with perfect separation. [Fig. S5 (PDF)](figures/fig03_separator_sdr_unproc.pdf) shows the corresponding change with symmetric leakage and no delay. These are the two boundary conditions of Fig. 4 of the paper. Shading indicates ±1 SEM across six pairs.
 
 ## S6. Equivalent SDR and comparison with symmetric leakage
 
