@@ -14,8 +14,10 @@ const announce=message=>{$('status').textContent=message;};
 const sigmaFor=sep=>typeof attentionSigma==='function'
   ? attentionSigma(sep) : .39982029255546003*Math.abs(angle(sep));
 
+// Network renders and shared inputs come from Brian Lahr's page; the spatial-mask
+// renders (MASK-N64/N128/N512) are served from this repository's assets/ folder.
 async function get(url) {
-  const base='https://brianlahr.github.io/my-portfolio/jaes-aar/assets/';
+  const base=url.includes('-MASK-')?'assets/':'https://brianlahr.github.io/my-portfolio/jaes-aar/assets/';
   const r=await fetch(base+url);
   if(!r.ok) throw Error(url+' ('+r.status+')');
   return r.arrayBuffer();
@@ -47,7 +49,9 @@ function updateGeometry() {
   drawStage($('stage'),pose);
 }
 function delayMenu(reset) {
-  const m=$('model').value, min=m==='oracle'?0:m.endsWith('L16')?24:96;
+  const m=$('model').value;
+  // Native delivery delay: networks 24 (L16) or 96 samples; MASK 3H = 3N/2 samples.
+  const min=m==='oracle'?0:m.startsWith('MASK-N')?3*Number(m.slice(6))/2:m.endsWith('L16')?24:96;
   const old=Number($('delay').value);
   $('delay').textContent='';
   $('delay').append(...[0,24,64,96,192,256,384,512,768].filter(d=>d>=min).map(d=>new Option(

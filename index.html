@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261211-2">
 <script defer src="stage.js?v=20261211-2"></script>
-<script defer src="app.js?v=20261211-2"></script>
+<script defer src="app.js?v=20261212-1"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -143,9 +143,12 @@
                 <option>SMALL-RAW-L16</option>
                 <option>SMALL-REF-L16</option>
                 <option>SMALL-REF-JIT4-L16</option>
+                <option>MASK-N64</option>
+                <option>MASK-N128</option>
+                <option>MASK-N512</option>
                 <option value="oracle">Oracle · isolated images</option>
               </select>
-              <p class="hint">Six causal checkpoints are available in the fixed scenes. Free placement uses the oracle only; the trained networks are not rotated or moved to arbitrary positions.</p>
+              <p class="hint">Six causal networks and the conventional spatial mask (MASK, windows of 64, 128 and 512 samples, delivered 96, 192 and 768 samples late) are available in the fixed scenes. MASK uses the templates of 0° for A and of the true direction of B. Free placement uses the oracle only; the separators are not rotated or moved to arbitrary positions.</p>
             </div>
 
             <div class="control">
@@ -247,14 +250,14 @@
           <p>We compared a conventional spatial mask at three window lengths with six causal neural networks. Increasing the window length improved the equivalent SDR of the mask but also delayed the reinforcement. At 17.41 ms, mean MBSTOI fell below that of the unprocessed mixture.</p>
         </header>
         <figure class="figure">
-          <a href="figures/fig08_networks_with_mask_unproc.pdf">
-            <img src="figures/fig08_networks_with_mask_unproc.png" alt="Mean change in MBSTOI over angular separation for the mask, six networks and perfect separation without delay." loading="lazy">
+          <a href="figures/figS4_separators_by_separation.pdf">
+            <img src="figures/figS4_separators_by_separation.png" alt="Two panels of mean change in MBSTOI over angular separation: left, six neural networks with perfect separation at 0, 24 and 96 samples of delay; right, the spatial mask at three window lengths with perfect separation at the corresponding delays." loading="lazy">
           </a>
-          <a href="figures/fig08_networks_with_mask_leakage.pdf">
-            <img src="figures/fig08_networks_with_mask_leakage.png" alt="Mean change in MBSTOI versus equivalent SDR, with delivery delays in samples." loading="lazy">
+          <a href="figures/figS5_separators_leakage.pdf">
+            <img src="figures/figS5_separators_leakage.png" alt="Mean change in MBSTOI versus equivalent SDR for all separators against symmetric leakage without delay, with the networks enlarged in the right panel." loading="lazy">
           </a>
           <figcaption>
-            <p>Figs. S4 and S6. Peak gain of 20 dB, MASK in FP64 and networks in FP32. The solid gray curve represents symmetric leakage without reinforcement delay. Shading and error bars indicate ±1 SEM across six pairs of talkers.</p>
+            <p>Figs. S4 and S5. Peak gain of 20 dB, MASK in FP64 and networks in FP32. In Fig. S4, the solid black curve represents perfect separation without delay and the dotted curves perfect separation at each separator's delay. In Fig. S5, the gray curve represents symmetric leakage without reinforcement delay. Shading and error bars indicate ±1 SEM across six pairs of talkers.</p>
             <p class="fig-source"><a href="network_results.csv">Separator scores (CSV)</a></p>
           </figcaption>
         </figure>

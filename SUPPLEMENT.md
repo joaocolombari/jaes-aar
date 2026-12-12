@@ -31,7 +31,7 @@ We evaluated the conventional spatial mask in FP64 on the same scenes using wind
 
 Each MASK frame uses one window and a 50% hop, so the delivery delays are 96, 192 and 768 samples. The posterior probability of A in each bin is smoothed recursively across frames, p(t) = c·p(t−1) + (1 − c)·p̂(t), with c = 0.5 per 256-sample hop. For a hop of h samples, the coefficient was rescaled to c^(h/256) so that the time constant remained 256/ln 2 ≈ 369 samples (8.4 ms). The memory of MASK therefore extends beyond the single frame listed in Table 1 of the paper.
 
-[Fig. S4 (PDF)](figures/fig08_networks_with_mask_unproc.pdf) shows the mean change in MBSTOI relative to the unprocessed mixture at each angular separation. The listener faces A at a peak gain of 20 dB. Shaded areas indicate ±1 SEM across six pairs of talkers. The dashed line represents perfect separation without delay.
+[Fig. S4 (PDF)](figures/figS4_separators_by_separation.pdf) shows the mean change in MBSTOI relative to the unprocessed mixture at each angular separation for the networks (left) and MASK (right). The listener faces A at a peak gain of 20 dB. The solid black curve represents perfect separation without delay (ORACLE₀) and the dotted curves perfect separation at each separator's delay (ORACLE<sub>D</sub>). Shaded areas indicate ±1 SEM across six pairs of talkers.
 
 HASPI internally aligns the signals for all configurations. Level matching controls for overall amplification. Neither procedure removes spectral changes due to superposition. Delayed oracle rows in the CSV contain MBSTOI only. The ideal HASPI reference uses zero delay.
 
@@ -86,7 +86,7 @@ The preregistered neural comparisons used p090–p095 at all offsets and p096–
 
 ## S4. Listening examples
 
-The interactive demonstration uses synthetic speech and MIT KEMAR responses. The fixed network examples illustrate specific listening conditions. The offset preset maintains a 60° separation, whereas S2 moves A toward a stationary B. The free placement mode uses ideal source images. The examples do not reproduce the EARS trials or provide listener validation.
+The interactive demonstration uses synthetic speech and MIT KEMAR responses. The fixed examples illustrate specific listening conditions for the six networks and for MASK with windows of 64, 128 and 512 samples. The MASK examples were rendered with the separator of S2 on the demonstration scenes, using the templates of 0° for A and of the true direction of B, and are delivered at their native delays of 96, 192 and 768 samples. The offset preset maintains a 60° separation, whereas S2 moves A toward a stationary B. The free placement mode uses ideal source images. The examples do not reproduce the EARS trials or provide listener validation.
 
 ## S5. Boundary conditions of Figs. 4 and 5
 
@@ -102,7 +102,7 @@ Fig. S2. Effect of symmetric leakage on MBSTOI with no reinforcement delay: [(a)
 
 We fitted the estimate of A at each ear to a linear combination of the two clean contributions delayed by the separator's delivery delay. Let a and b denote the least-squares coefficients of A and B. For each ear we calculated the squared ratio (b/a)² and the ratio of residual energy to the energy of the fitted signal. For each ratio separately, we averaged its value in decibels across ears. We converted both averages back to linear units, added them and expressed the reciprocal in decibels. Under symmetric leakage, a = 1, b = κ and the residual vanishes, giving −20 log₁₀ κ dB.
 
-[Fig. S5 (PDF)](figures/fig08_networks_with_mask_leakage.pdf) compares the spatial mask (FP64) and networks (FP32) at their nominal delays with symmetric leakage at zero delay. We retained the 11 separations common to both experiments, excluding 30° from the 12 separations in Table 2. We computed the median equivalent SDR and mean change in MBSTOI within each pair before taking the median and mean, respectively, across pairs. Error bars indicate ±1 SEM. The difference from the simulated curve includes the effect of delay as well as differences in the nature of the estimation errors.
+[Fig. S5 (PDF)](figures/figS5_separators_leakage.pdf) compares the spatial mask (FP64) and networks (FP32) at their nominal delays with symmetric leakage at zero delay. We retained the 11 separations common to both experiments, excluding 30° from the 12 separations in Table 2. We computed the median equivalent SDR and mean change in MBSTOI within each pair before taking the median and mean, respectively, across pairs. Error bars indicate ±1 SEM. The right panel enlarges the region occupied by the networks. The difference from the simulated curve includes the effect of delay as well as differences in the nature of the estimation errors.
 
 ## S7. Gaussian width, spatial reference and training
 
