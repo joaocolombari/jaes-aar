@@ -87,20 +87,57 @@
 </tbody>
 </table></div>
 <p>Training used p001–p081 and checkpoint selection used p082–p089. The six pairs above were used throughout development. They do not constitute an independent final test. Speakers p102–p107 are excluded from the results reported here.</p>
+<h3 id="angular-separations">Angular separations</h3>
+<p>The entries below give nominal separations before any displacement of A. The Gaussian-width comparison weights each separation equally. The separator comparison weights each placement of B equally, counting the rear direction once.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table in S1"><table>
+
+<thead>
+<tr>
+<th scope="col">Experiment</th>
+<th scope="col">Separations (degrees)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gaussian width (Fig. 2)</td>
+<td>10, 20, 40, 60, 80, 100, 120, 140, 160, 180</td>
+</tr>
+<tr>
+<td>Gain versus delay or leakage (Fig. 3)</td>
+<td>10 to 180 in steps of 10</td>
+</tr>
+<tr>
+<td>Joint leakage and delay (Fig. 4)</td>
+<td>10, 20, 40, 60, 80, 90, 100, 120, 140, 160, 180</td>
+</tr>
+<tr>
+<td>Separators (Tables 2 and 3) and repeated rotations, MBSTOI</td>
+<td>10, 20, 30, 40, 60, 80, 90, 100, 120, 140, 160, 180</td>
+</tr>
+<tr>
+<td>HASPI (Fig. 5, Table 2 and repeated rotations)</td>
+<td>30, 60, 90, 120, 180</td>
+</tr>
+<tr>
+<td>Single turns (S9)</td>
+<td>10, 20, 30, 60, 90, 120, 180</td>
+</tr>
+</tbody>
+</table></div>
 </section><section id="s2" class="study"><h2><a href="#s2">S2.</a> Integrated separator evaluation</h2>
-<p>The head remained at 0°. Talker B was placed on either side at 10°, 20°, 30°, 40°, 60°, 80°, 90°, 100°, 120°, 140°, 160° or 180°. The rear position was included once, giving 23 placements. We moved A toward B by 0°, 4° or 10°. The Gaussian width depended on the nominal separation. The gain of A depended on its actual azimuth. At the smallest nominal separation the largest displacement places both talkers at the same azimuth. This condition was retained.</p>
+<p>The head remained at 0°. Talker B was placed on either side at 10°, 20°, 30°, 40°, 60°, 80°, 90°, 100°, 120°, 140°, 160° or 180°. The rear position was included once, giving 23 placements. We moved A toward B by 0°, 4° or 10°. The Gaussian width depended on the nominal separation. The gain of A depended on its actual azimuth. At the smallest nominal separation the largest displacement places both talkers at the same azimuth. We retained this condition. Moving A alone holds the direction of B fixed, whereas a head turn changes both relative azimuths. The 4° and 10° offsets probe the boundary of the JIT4 training range and a direction outside it, respectively.</p>
 <p>For each separator, we subtracted the delayed estimate of A from the equally delayed mixture to obtain the residual for B. Both signals received their respective excess gains at a peak gain of 20 dB. We added the reinforcement to the undelayed mixture. The matched oracle used the clean contributions at the same delivery delay.</p>
 <p>Each FP32 network contributed 138 scenes per offset. FP16 and INT8 were evaluated on axis only. This gives 4,140 MBSTOI records across six networks. We averaged the placements within each pair and report means and standard errors across six pairs. Each nonrear separation therefore contributes twice as many placements as the rear direction.</p>
-<p>HASPI was evaluated in FP32, FP16 and INT8 at zero offset for 30°, 60°, 90°, 120° and 180°. Nine placements, six pairs, six networks, three precisions and three hearing profiles give 2,916 records. The columns marked B in the CSV files report changes relative to the level-matched mixture. Raw scores subtract the unprocessed score. Matched scores subtract the score obtained after amplifying the mixture to the output RMS level with the same gain at both ears. In Figs. 3 and 4 and Table 2, the clean reference retains its original calibration. Both measures average the two ear scores.</p>
+<p>HASPI was evaluated in FP32, FP16 and INT8 at zero offset for 30°, 60°, 90°, 120° and 180°. Nine placements, six pairs, six networks, three precisions and three hearing profiles give 2,916 records. The columns marked B in the CSV files report changes relative to the level-matched mixture. Raw scores subtract the unprocessed score. Matched scores subtract the score obtained after amplifying the mixture to the output RMS level with the same gain at both ears. For HASPI, the clean reference retains its original calibration in Fig. 5 and Table 2. We averaged HASPI scores across ears. MBSTOI incorporates better-ear listening and binaural interaction.</p>
 <p>We evaluated the conventional spatial mask in FP64 on the same scenes using windows of 64, 128 and 512 samples. Its templates correspond to 0° for A and the actual direction of B. The three configurations add 1,242 MBSTOI and 486 HASPI records. No inference times were measured for MASK.</p>
-<p>Each MASK frame uses one window and a 50% hop, so the delivery delays are 96, 192 and 768 samples. The posterior probability of A in each bin is smoothed recursively across frames, p(t) = c·p(t−1) + (1 − c)·p̂(t), with c = 0.5 per 256-sample hop. For a hop of h samples, the coefficient was rescaled to c^(h/256) so that the time constant remained 256/ln 2 ≈ 369 samples (8.4 ms). The memory of MASK therefore extends beyond the single frame listed in Table 1 of the paper.</p>
+<p>Each MASK frame uses one window and a 50% hop, so the delivery delays are 96, 192 and 768 samples. The posterior probability of A in each bin is smoothed recursively across frames, p(t) = c·p(t−1) + (1 − c)·p̂(t), with c = 0.5 per 256-sample hop. For a hop of h samples, the coefficient was rescaled to c^(h/256) so that the time constant remained 256/ln 2 ≈ 369 samples (8.4 ms). Consequently, previous frames contribute to each estimate even though the spectral analysis uses a single window.</p>
 <p><a href="figures/figS4_separators_by_separation.pdf">Fig. S4 (PDF)</a> shows the mean change in MBSTOI relative to the unprocessed mixture at each angular separation for the networks (left) and MASK (right). The listener faces A at a peak gain of 20 dB. The solid black curve represents perfect separation without delay (ORACLE₀) and the dotted curves perfect separation at each separator's delay (ORACLE<sub>D</sub>). Shaded areas indicate ±1 SEM across six pairs of talkers.</p><figure class="plot" id="fig-s4">
 <a href="figures/figS4_separators_by_separation.pdf" aria-label="Open Figure S4 as PDF">
 <img src="figures/figS4_separators_by_separation.png" width="2104" height="1084" loading="lazy" alt="Mean ΔMBSTOI by angular separation for the networks and MASK."></a>
 <figcaption><a href="figures/figS4_separators_by_separation.pdf">Fig. S4 · PDF</a> Mean ΔMBSTOI by angular separation for the networks and MASK.</figcaption></figure>
 <p>HASPI internally aligns the signals for all configurations. Level matching controls for overall amplification. Neither procedure removes spectral changes due to superposition. Delayed oracle rows in the CSV contain MBSTOI only. The ideal HASPI reference uses zero delay.</p>
 <h3 id="haspi-and-the-delivery-delay">HASPI and the delivery delay</h3>
-<p>HASPI version 2 first aligns the whole processed signal with the reference and then aligns the envelope in each auditory band within ±100 ms. At G = 20 dB the delayed reinforcement predominates over the direct sound, so the alignment compensates most of the delivery delay. ΔHASPI therefore follows the quality of the estimates rather than their delay. For MASK, increasing the window from 64 to 512 samples raised the median equivalent SDR from 4.7 to 8.9 dB. Over the same range, the mean level-matched ΔHASPI for N3 increased from 0.079 to 0.288, whereas the mean ΔMBSTOI decreased from +0.024 to −0.214. ΔMBSTOI is evaluated against the time reference of the direct sound (Sec. S8). The HASPI values for MASK-N128 and MASK-N512 should be read as measures of separation quality, not of the benefit expected with their delays. The same applies, to a much smaller extent, to the networks (D = 24 or 96 samples). At those delays, ORACLE<sub>D</sub> lost only 0.001 to 0.017 in mean MBSTOI relative to ORACLE<sub>0</sub>.</p>
+<p>HASPI version 2 first aligns the whole processed signal with the reference and then aligns the envelope in each auditory band within ±100 ms. At G = 20 dB the delayed reinforcement predominates over the direct sound, so the alignment compensates most of the delivery delay. The scores can therefore remain high at long delivery delays. For MASK, increasing the window from 64 to 512 samples raised the median equivalent SDR from 4.7 to 8.9 dB. Over the same range, the mean level-matched ΔHASPI for N3 increased from 0.079 to 0.288, whereas the mean ΔMBSTOI decreased from +0.024 to −0.214. ΔMBSTOI is evaluated against the time reference of the direct sound (Sec. S8). The HASPI values for MASK-N128 and MASK-N512 describe predicted intelligibility after alignment and cannot isolate the effect of delivery delay. The same applies, to a much smaller extent, to the networks (D = 24 or 96 samples). At those delays, ORACLE<sub>D</sub> lost only 0.001 to 0.017 in mean MBSTOI relative to ORACLE<sub>0</sub>.</p>
 <h3 id="numerical-precision">Numerical precision</h3>
 <p>Mean change relative to FP32 at δ = 0° and G = 20 dB (± one standard error across six pairs of talkers); the complete values are in the <a href="network_quantization.csv">precision comparison</a>. FP16 nearly halved the file size of every network and changed mean ΔMBSTOI and mean level-matched ΔHASPI by less than 0.001. RTF increased in FP16 (for example, from 0.025 to 0.058 for SMALL-RAW) on the processor used.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Table in S2"><table>
@@ -324,7 +361,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>At 4°, both models trained with angular deviations improved over their respective counterparts in all six pairs. At 10°, their means remained near zero. Excluding the coincident direction gave 0.005 and −0.009 respectively, to three decimal places.</p>
+<p>At 4°, both models trained with angular deviations improved over their respective counterparts in all six pairs. Relative to SMALL-RAW and SMALL-REF-L16, the mean changes were +0.107 and +0.131 at 4°, compared with −0.008 and −0.004 at 0°. We calculated these differences before rounding the individual means. At 10°, their means remained near zero. Excluding the coincident direction gave 0.005 and −0.009 respectively, to three decimal places.</p>
 </section><section id="s3" class="study"><h2><a href="#s3">S3.</a> Fixed and adaptive Gaussian widths</h2>
 <p>For each of the six pairs of talkers, we selected the Gaussian width using the other five pairs. We either selected a single width across ten angular separations or selected a width separately for each separation. Both searches used the same grid from 2° to 90° in steps of 4°. The analytical rule in <a href="#s7">S7</a> requires only the angular separation.</p>
 <p>With perfect separation at 20 dB peak gain and no reinforcement delay, each selection of five pairs yielded a fixed width of 38°. We averaged the ten separations equally within each held-out pair.</p>
@@ -396,9 +433,9 @@ r\sqrt{\frac{\pi}{2}}\left[
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo stretchy="false" form="prefix">[</mo><mi>n</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mrow><mn>0</mn><mo>,</mo><mi>R</mi></mrow></msub><mo>*</mo><msub><mi>d</mi><mi>L</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">[</mo><mi>n</mi><mo stretchy="false" form="postfix">]</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mrow><mn>0</mn><mo>,</mo><mi>L</mi></mrow></msub><mo>*</mo><msub><mi>d</mi><mi>R</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">[</mo><mi>n</mi><mo stretchy="false" form="postfix">]</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">u[n]=(h_{0,R}*d_L)[n]-(h_{0,L}*d_R)[n],</annotation></semantics></math></p>
 <p>where the two 307-sample impulse responses correspond to the frontal direction. The contribution of a frontal source cancels because convolution is commutative. This is a blocking matrix of the type used in generalized sidelobe cancellers (Griffiths and Jim, 1982, and Gannot et al., 2001).</p>
 <p>During training, B was more than 10° from the frontal direction and the input TIR was drawn uniformly between −5 and 5 dB. We used AdamW with an initial learning rate of 0.001, batches of eight mixtures and 1,000 updates per epoch. We retained the checkpoint with the lowest validation loss over 60 epochs. Each training target was delayed by D samples.</p>
-<p>For timing, we ran each ONNX model on a 4-s binaural noise signal in a single call to ONNX Runtime on one AMD x86-64 CPU thread. We divided the median execution time after one warm-up by the signal duration. The <a href="network_quantization.csv">precision comparison</a> includes all FP16 measurements.</p>
+<p>For timing, we ran each ONNX model on a 4-s binaural noise signal in a single call to ONNX Runtime on one AMD x86-64 CPU thread. We divided the median execution time after one warm-up by the signal duration. These measurements characterize offline throughput. They do not establish that each hop can be processed within its deadline. The <a href="network_quantization.csv">precision comparison</a> includes all FP16 measurements.</p>
 </section><section id="s8" class="study"><h2><a href="#s8">S8.</a> Reinforcement delay, peak gain and the time reference of MBSTOI</h2>
-<p>In Figs. 3 and 4 and Table 2, the clean reference retains the timing of the direct sound (Sec. 2.2 of the paper), since the direct sound determines when each talker is heard in an acoustically open device. A delayed reinforcement presented alone is therefore penalized even though no comb filtering can occur. To separate the two effects, we compared each peak gain with the reinforcement alone at G = 20 dB, that is, without the direct sound.</p>
+<p>In Figs. 3 and 4 and Table 2, the clean reference retains the timing of the direct sound (the speech intelligibility assessment in the paper), since the direct sound determines when each talker is heard in an acoustically open device. A delayed reinforcement presented alone is therefore penalized even though no comb filtering can occur. To separate the two effects, we compared each peak gain with the reinforcement alone at G = 20 dB, that is, without the direct sound.</p>
 <figure class="plot" id="fig-3">
 <a href="figures/paper_fig3_gain_delay.pdf" aria-label="Open Figure 3 as PDF">
 <img src="figures/paper_fig3_gain_delay.png" width="1039" height="648" loading="lazy" alt="Reinforcement delay and symmetric leakage at four peak gains. The dashed curve represents reinforcement alone at 20 dB."></a>
