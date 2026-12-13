@@ -52,6 +52,10 @@ Mean change relative to FP32 at δ = 0° and G = 20 dB (± one standard error ac
 | SMALL-REF-L16 | 1.16 | 0.80 | −0.013 ± 0.005 | −0.012 ± 0.006 | −0.004 ± 0.004 | −0.008 ± 0.014 |
 | SMALL-REF-JIT4-L16 | 1.16 | 0.80 | −0.015 ± 0.005 | −0.016 ± 0.009 | −0.001 ± 0.009 | −0.010 ± 0.013 |
 
+### Arithmetic load
+
+For the networks, GFLOP/s in Tables 1 and 2 was counted with the PyTorch FLOP counter on one second of input, which counts two operations per multiply–accumulate (MAC/s = GFLOP/s / 2). For MASK it was estimated analytically from the streaming implementation, counting each elementary arithmetic or transcendental operation once. Per frame of N samples (hop H = N/2), both ears are windowed, transformed with real FFTs and resynthesized with real inverse FFTs and overlap-add (4 · 2.5 N log₂ N for the transforms, split-radix estimate, plus 6N for windowing and overlap-add). In each of the N/2 + 1 bins, the mask requires about 58 operations: two magnitudes, ILD, IPD, the distances to the two HRTF templates, the sigmoid, the recursive smoothing, the reliability test, the floor and the masking of both ears. The residual adds 2H per hop. At 44.1 kHz this gives 8.6, 9.4 and 11.1 MFLOP/s for N = 64, 128 and 512 (4.3, 4.7 and 5.6 MMAC/s), two to three orders of magnitude below the networks (1.4 to 7.9 GFLOP/s).
+
 ### Paired comparisons between networks
 
 Differences in mean ΔMBSTOI (FP32, δ = 0°, G = 20 dB) between networks, calculated within each pair of talkers. We report the mean ± one standard error of the paired differences across six pairs and the number of pairs in which the difference was positive.
