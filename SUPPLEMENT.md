@@ -148,7 +148,7 @@ For timing, we ran each ONNX model on a 4-s binaural noise signal in a single ca
 
 ## S8. Reinforcement delay, peak gain and the time reference of MBSTOI
 
-In Figs. 3 and 4 and Table 2, the clean reference retains the timing of the direct sound (Sec. 2.2 of the paper), since the direct sound determines when each talker is heard in an acoustically open device. A delayed reinforcement presented alone is therefore penalized even though no comb filtering can occur. To separate the two effects, we compared each peak gain with the reinforcement alone at G = 20 dB, that is, without the direct sound.
+In Figs. 3 and 4 and Table 2, the clean reference retains the timing of the direct sound (Sec. 3.2 of the paper), since the direct sound determines when each talker is heard in an acoustically open device. A delayed reinforcement presented alone is therefore penalized even though no comb filtering can occur. To separate the two effects, we compared each peak gain with the reinforcement alone at G = 20 dB, that is, without the direct sound.
 
 Reduction in mean ΔMBSTOI relative to τ = 0 with perfect separation (Fig. 3 of the paper, left). Means over 18 separations within each pair of talkers, then mean ± one standard error across six pairs.
 

@@ -47,14 +47,14 @@
   </section>
 
   <figure class="figure figure-wide lead-figure">
-    <a href="https://brianlahr.github.io/my-portfolio/jaes-aar/media/fig05_estimate_delay.png" target="_blank" rel="noopener" aria-label="Open Figure 1 at full resolution">
-      <img src="https://brianlahr.github.io/my-portfolio/jaes-aar/media/fig05_estimate_delay.png" alt="Two panels. Left: delta MBSTOI against source-estimate delay for 10, 90, and 180 degree separations; benefit falls with delay and is lowest at 10 degrees. Right: distance from the zero-delay oracle as a heat map over delay and separation." width="2301" height="863" fetchpriority="high">
+    <a href="figures/paper_fig3_gain_delay.pdf" aria-label="Open Figure 1 as PDF">
+      <img src="figures/paper_fig3_gain_delay.png" alt="Two panels. Left: mean delta MBSTOI against reinforcement delay for peak gains of 6, 10, 15 and 20 dB and for the reinforcement alone. Right: the same gains against leakage SDR without delay." width="1039" height="648" fetchpriority="high">
     </a>
     <figcaption>
       <p class="fig-number">Figure 1</p>
       <p class="fig-title">The timing of the reference affects the predicted benefit.</p>
-      <p>At 20 dB with perfect separation, the curves compare the reinforced mixture with clean speech timed to the direct sound. When we delayed the reference with the reinforcement, the mean improvement remained positive at all tested delays. See <a href="SUPPLEMENT.md#s8-reinforcement-delay-peak-gain-and-the-time-reference-of-mbstoi">Sec. S8</a> for the paired comparison.</p>
-      <p class="fig-source">Source: <a href="https://github.com/joaocolombari/tiresias_aar_benchmark/blob/4be6c28f5015fdd5a53d07fab09f487bfedb393d/results/jaes-2026-12-10/paper_figures/fig05_estimate_delay.png"><code>fig05_estimate_delay.png</code></a> and <a href="https://github.com/joaocolombari/tiresias_aar_benchmark/blob/4be6c28f5015fdd5a53d07fab09f487bfedb393d/results/jaes-2026-12-10/impairment_surface/metrics/sigma_robustness_pair_scores.csv"><code>sigma_robustness_pair_scores.csv</code></a>. Benchmark run 383ae15, config 4884f9ea, results commit 4be6c28. Model prediction, not a listening test. <a href="https://brianlahr.github.io/my-portfolio/jaes-aar/media/fig05_estimate_delay.png" target="_blank" rel="noopener">Full-resolution figure</a>.</p>
+      <p>Fig. 3 of the paper. Mean ΔMBSTOI over 18 separations for four peak gains with perfect separation (left) and without reinforcement delay (right). The dashed curve represents the reinforcement alone at 20 dB. Shaded areas indicate ±1 SEM across six pairs of talkers. The clean reference follows the direct sound. When we delayed the reference with the reinforcement, the mean improvement at 20 dB remained positive at all tested delays, whereas the loss at 6 dB was unchanged. See <a href="SUPPLEMENT.md#s8-reinforcement-delay-peak-gain-and-the-time-reference-of-mbstoi">Sec. S8</a> for the paired comparison.</p>
+      <p class="fig-source">Source: benchmark run <code>jaes_005</code> (branch <a href="https://github.com/joaocolombari/tiresias_aar_benchmark/tree/codex/jaes-spatial-benchmark"><code>codex/jaes-spatial-benchmark</code></a>). Model prediction, not a listening test. <a href="figures/paper_fig3_gain_delay.pdf">PDF</a>.</p>
     </figcaption>
   </figure>
 
@@ -208,18 +208,18 @@
       <article class="result">
         <header class="result-head">
           <p class="fig-number">Figure 2</p>
-          <h3>The analytical attention width tracks the in-sample MBSTOI optimum</h3>
+          <h3>The analytical attention width tracks the MBSTOI optimum without delay</h3>
           <p>Without delay, the best fixed width was 38° in all six folds. Mean ΔMBSTOI was 0.118 with this width, 0.154 with the analytical width and 0.155 with widths selected separately for each separation. These plots use the direct sound as the time reference.</p>
         </header>
         <figure class="figure">
-          <a href="https://brianlahr.github.io/my-portfolio/jaes-aar/media/fig02_sigma_policy_delay.png" target="_blank" rel="noopener" aria-label="Open Figure 2 at full resolution">
-            <img src="https://brianlahr.github.io/my-portfolio/jaes-aar/media/fig02_sigma_policy_delay.png" alt="Three heat maps of predicted delta MBSTOI over attention width sigma and source separation at estimate delays of 0, 4.35, and 8.71 milliseconds. White circles mark the in-sample best sigma and a dashed line marks the analytical sigma." width="3095" height="1103" loading="lazy">
+          <a href="figures/paper_fig2_sigma_policy_delay.pdf" aria-label="Open Figure 2 as PDF">
+            <img src="figures/paper_fig2_sigma_policy_delay.png" alt="Three heat maps of mean delta MBSTOI over Gaussian width and angular separation at reinforcement delays of 0, 4.35 and 8.71 ms. White circles mark the width maximizing MBSTOI and a dashed line the width maximizing the improvement in TIR." width="1039" height="559" loading="lazy">
           </a>
           <figcaption>
             <p class="fig-number">Figure 2</p>
-            <p class="fig-title">Controller optimum and predicted intelligibility under estimate delay.</p>
-            <p>ΔMBSTOI versus unprocessed over σ × angular separation at τ = 0, 4.35, and 8.71 ms. Circles are the MBSTOI-best σ selected in sample on the same dyads; the dashed curve is the analytical σ fixed a priori. Ideal separation, analytical σ policy, G = 20 dB, angular mean over head orientations; six EARS dyads, regular style, 4 s, MMHR KEMAR HRIRs. Colour is the mean over dyads.</p>
-            <p class="fig-source">Source: <a href="https://github.com/joaocolombari/tiresias_aar_benchmark/blob/4be6c28f5015fdd5a53d07fab09f487bfedb393d/results/jaes-2026-12-10/paper_figures/fig02_sigma_policy_delay.png"><code>fig02_sigma_policy_delay.png</code></a> and <a href="https://github.com/joaocolombari/tiresias_aar_benchmark/blob/4be6c28f5015fdd5a53d07fab09f487bfedb393d/results/jaes-2026-12-10/metrics/sigma_robustness_pair_scores.csv"><code>sigma_robustness_pair_scores.csv</code></a>. Run 383ae15, results commit 4be6c28. Prediction, not a listening test. <a href="https://brianlahr.github.io/my-portfolio/jaes-aar/media/fig02_sigma_policy_delay.png" target="_blank" rel="noopener">Full-resolution figure</a>.</p>
+            <p class="fig-title">Gaussian width and reinforcement delay.</p>
+            <p>Fig. 2 of the paper. Mean ΔMBSTOI over head orientations and six pairs of talkers for perfect separation at G = 20 dB. The dashed line and white circles indicate the widths maximizing the mean improvement in TIR and MBSTOI, respectively.</p>
+            <p class="fig-source">Source: benchmark run <code>jaes_005</code> (branch <a href="https://github.com/joaocolombari/tiresias_aar_benchmark/tree/codex/jaes-spatial-benchmark"><code>codex/jaes-spatial-benchmark</code></a>). Model prediction, not a listening test. <a href="figures/paper_fig2_sigma_policy_delay.pdf">PDF</a>.</p>
           </figcaption>
         </figure>
       </article>
@@ -227,18 +227,18 @@
       <article class="result">
         <header class="result-head">
           <p class="fig-number">Figure 3</p>
-          <h3>Leakage between the two voices</h3>
-          <p>With the analytical width, zero estimate delay, and ideal separation, reinforcement gives the largest predicted benefit. As interferer leakage rises from ideal (∞ dB) to 0 dB, the benefit falls toward zero and the distance from the zero-delay oracle grows. The three separations share the same qualitative tolerance, but 10° has less headroom than 90° or 180°.</p>
+          <h3>Leakage and delay together</h3>
+          <p>With the direct sound as time reference, the zero-improvement contour moves to shorter delays as leakage increases. With the reference delayed together with the reinforcement, the mean improvement remained positive at every tested SDR above 0 dB, all delays and all separations (Sec. S8). Replacing the symmetric estimate of B by the delayed mixture minus the estimate of A changed the mean by at most 0.001.</p>
         </header>
         <figure class="figure">
-          <a href="https://brianlahr.github.io/my-portfolio/jaes-aar/media/fig03_separator_sdr.png" target="_blank" rel="noopener" aria-label="Open Figure 3 at full resolution">
-            <img src="https://brianlahr.github.io/my-portfolio/jaes-aar/media/fig03_separator_sdr.png" alt="Two panels. Left: predicted delta MBSTOI versus leakage SDR for 10, 90, and 180 degree separations, falling to zero at 0 dB leakage. Right: heat map of distance from the zero-delay oracle over leakage and separation." width="2301" height="863" loading="lazy">
+          <a href="figures/paper_fig4_leakage_delay.pdf" aria-label="Open Figure 3 as PDF">
+            <img src="figures/paper_fig4_leakage_delay.png" alt="Three heat maps of mean delta MBSTOI over reinforcement delay and leakage SDR at 10, 90 and 180 degrees, with black contours of zero improvement." width="1039" height="559" loading="lazy">
           </a>
           <figcaption>
             <p class="fig-number">Figure 3</p>
-            <p class="fig-title">Separator leakage tolerance.</p>
-            <p>τ = 0 and ideal separation is ORACLE0; analytical σ, G = 20 dB, head on target. (a) ΔMBSTOI versus unprocessed. (b) ΔMBSTOI relative to ORACLE0. Leakage SDR runs from ideal (∞) to 0 dB; lines show 10°, 90°, and 180°; bands are ±1 SEM across six EARS dyads (regular style, 4 s, MMHR KEMAR HRIRs).</p>
-            <p class="fig-source">Source: <a href="https://github.com/joaocolombari/tiresias_aar_benchmark/blob/4be6c28f5015fdd5a53d07fab09f487bfedb393d/results/jaes-2026-12-10/paper_figures/fig03_separator_sdr.png"><code>fig03_separator_sdr.png</code></a> and <a href="https://github.com/joaocolombari/tiresias_aar_benchmark/blob/4be6c28f5015fdd5a53d07fab09f487bfedb393d/results/jaes-2026-12-10/impairment_surface/metrics/sigma_robustness_pair_scores.csv"><code>sigma_robustness_pair_scores.csv</code></a>. Run 383ae15, results commit 4be6c28. Prediction, not a listening test. <a href="https://brianlahr.github.io/my-portfolio/jaes-aar/media/fig03_separator_sdr.png" target="_blank" rel="noopener">Full-resolution figure</a>.</p>
+            <p class="fig-title">Leakage and reinforcement delay.</p>
+            <p>Fig. 4 of the paper. Mean ΔMBSTOI across six pairs of talkers at G = 20 dB with the direct sound as time reference. Black contours indicate zero improvement over UNPROC, interpolated between the tested conditions. Both axes use equal spacing between tested values.</p>
+            <p class="fig-source">Source: benchmark run <code>jaes_005</code> (branch <a href="https://github.com/joaocolombari/tiresias_aar_benchmark/tree/codex/jaes-spatial-benchmark"><code>codex/jaes-spatial-benchmark</code></a>). Model prediction, not a listening test. <a href="figures/paper_fig4_leakage_delay.pdf">PDF</a>.</p>
           </figcaption>
         </figure>
       </article>
@@ -312,7 +312,7 @@
         <h3>Levels</h3>
         <p>The reinforced path is intentionally louder at G &gt; 0; A/B is not loudness-matched. A fixed −2 dBFS safety limiter after the bus prevents hard clipping in extreme free placements and does not equalize the paths. The direct mixture is never delayed.</p>
         <h3>Version</h3>
-        <p>Run 383ae15, config SHA-256 4884f9ea…e537, results commit 4be6c28, model submodule 8a3dfd5, joint decisions of 9 December 2026. The delay grid is 0/64/96/192/256/384/512/768 samples at 44.1 kHz, with each model's native delivery time added where it is earlier.</p>
+        <p>Figures 1–4 and the supplementary material: benchmark run <code>jaes_005</code>, as in the paper. Width table and demonstration parameters: run 383ae15, config SHA-256 4884f9ea…e537, results commit 4be6c28, model submodule 8a3dfd5, joint decisions of 9 December 2026. The delay grid is 0/64/96/192/256/384/512/768 samples at 44.1 kHz, with each model's native delivery time added where it is earlier.</p>
       </div>
     </div>
 
@@ -344,7 +344,7 @@
         <ul class="link-list">
           <li>Tiresias logo: <a href="https://tiresias-web-gamma.vercel.app/tiresias-icon-full.png"><code>tiresias-icon-full.png</code></a>, official project site.</li>
           <li>Board photograph: <a href="https://tiresias-web-gamma.vercel.app/board-size.jpeg"><code>board-size.jpeg</code></a>, official project site; displayed as a 1600 px JPEG.</li>
-          <li>Figures 1–4: João Colombari's benchmark, commit 4be6c28, paths as linked in each caption.</li>
+          <li>Figures 1–3: Figs. 3, 2 and 4 of the paper (benchmark run <code>jaes_005</code>). Figure 4: Figs. S4 and S5.</li>
         </ul>
       </div>
     </div>
