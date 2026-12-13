@@ -39,6 +39,19 @@ HASPI internally aligns the signals for all configurations. Level matching contr
 
 HASPI version 2 first aligns the whole processed signal with the reference and then aligns the envelope in each auditory band within ±100 ms. At G = 20 dB the delayed reinforcement predominates over the direct sound, so the alignment compensates most of the delivery delay. ΔHASPI therefore follows the quality of the estimates rather than their delay. For MASK, increasing the window from 64 to 512 samples raised the median equivalent SDR from 4.7 to 8.9 dB. Over the same range, the mean level-matched ΔHASPI for N3 increased from 0.079 to 0.288, whereas the mean ΔMBSTOI decreased from +0.024 to −0.214. ΔMBSTOI is evaluated against the time reference of the direct sound (Sec. S8). The HASPI values for MASK-N128 and MASK-N512 should be read as measures of separation quality, not of the benefit expected with their delays. The same applies, to a much smaller extent, to the networks (D = 24 or 96 samples). At those delays, ORACLE<sub>D</sub> lost only 0.001 to 0.017 in mean MBSTOI relative to ORACLE<sub>0</sub>.
 
+### Numerical precision
+
+Mean change relative to FP32 at δ = 0° and G = 20 dB (± one standard error across six pairs of talkers); the complete values are in the [precision comparison](network_quantization.csv). FP16 nearly halved the file size of every network and changed mean ΔMBSTOI and mean level-matched ΔHASPI by less than 0.001. RTF increased in FP16 (for example, from 0.025 to 0.058 for SMALL-RAW) on the processor used.
+
+| Network | FP16 size (MB) | INT8 size (MB) | ΔMBSTOI, INT8 − FP32 | ΔHASPI NH, INT8 − FP32 | ΔHASPI N3, INT8 − FP32 | ΔHASPI S2, INT8 − FP32 |
+|---|---:|---:|---:|---:|---:|---:|
+| NET-RAW | 5.96 | 3.45 | −0.018 ± 0.008 | −0.013 ± 0.010 | −0.009 ± 0.007 | −0.007 ± 0.014 |
+| SMALL-RAW | 1.17 | 0.84 | −0.012 ± 0.006 | −0.007 ± 0.006 | −0.006 ± 0.005 | −0.012 ± 0.010 |
+| SMALL-RAW-JIT4 | 1.17 | 0.84 | −0.012 ± 0.006 | −0.010 ± 0.008 | −0.007 ± 0.005 | −0.015 ± 0.013 |
+| SMALL-RAW-L16 | 1.12 | 0.78 | −0.012 ± 0.005 | −0.017 ± 0.009 | −0.007 ± 0.003 | −0.011 ± 0.010 |
+| SMALL-REF-L16 | 1.16 | 0.80 | −0.013 ± 0.005 | −0.012 ± 0.006 | −0.004 ± 0.004 | −0.008 ± 0.014 |
+| SMALL-REF-JIT4-L16 | 1.16 | 0.80 | −0.015 ± 0.005 | −0.016 ± 0.009 | −0.001 ± 0.009 | −0.010 ± 0.013 |
+
 ### Paired comparisons between networks
 
 Differences in mean ΔMBSTOI (FP32, δ = 0°, G = 20 dB) between networks, calculated within each pair of talkers. We report the mean ± one standard error of the paired differences across six pairs and the number of pairs in which the difference was positive.
@@ -92,11 +105,11 @@ The interactive demonstration uses synthetic speech and MIT KEMAR responses. The
 
 Figs. S1 and S2 show the two boundary conditions of Fig. 4 of the paper at 10°, 90° and 180°, at a peak gain of 20 dB. Panels (a) give the change relative to the unprocessed mixture (UNPROC). Panels (b) give the change relative to perfect separation without reinforcement delay (ORACLE₀). Shaded areas indicate ±1 SEM across six pairs of talkers.
 
-Fig. S1. Effect of reinforcement delay on MBSTOI with perfect separation: [(a) vs. UNPROC (PDF)](figures/fig05_estimate_delay_unproc.pdf), [(b) vs. ORACLE₀ (PDF)](figures/fig05_estimate_delay_oracle0.pdf).
+Fig. S1. Effect of reinforcement delay on MBSTOI with perfect separation: [(a) vs. UNPROC (PDF)](figures/figS1a_delay_vs_unproc.pdf), [(b) vs. ORACLE₀ (PDF)](figures/figS1b_delay_vs_oracle0.pdf).
 
-Fig. S2. Effect of symmetric leakage on MBSTOI with no reinforcement delay: [(a) vs. UNPROC (PDF)](figures/fig03_separator_sdr_unproc.pdf), [(b) vs. ORACLE₀ (PDF)](figures/fig03_separator_sdr_oracle0.pdf).
+Fig. S2. Effect of symmetric leakage on MBSTOI with no reinforcement delay: [(a) vs. UNPROC (PDF)](figures/figS2a_leakage_vs_unproc.pdf), [(b) vs. ORACLE₀ (PDF)](figures/figS2b_leakage_vs_oracle0.pdf).
 
-[Fig. S3 (PDF)](figures/fig06_haspi_separator_sdr_oracle0.pdf). Effect of symmetric leakage on HASPI relative to ORACLE₀, averaged over five separations with no reinforcement delay, before (left) and after (right) level matching. Fig. 5 of the paper gives the change relative to UNPROC.
+[Fig. S3 (PDF)](figures/figS3_haspi_leakage_vs_oracle0.pdf). Effect of symmetric leakage on HASPI relative to ORACLE₀, averaged over five separations with no reinforcement delay, before (left) and after (right) level matching. Fig. 5 of the paper gives the change relative to UNPROC.
 
 ## S6. Equivalent SDR and comparison with symmetric leakage
 
