@@ -52,8 +52,8 @@
     </a>
     <figcaption>
       <p class="fig-number">Figure 1</p>
-      <p class="fig-title">Delay erodes the predicted benefit.</p>
-      <p>ΔMBSTOI = MBSTOI − MBSTOI(unprocessed), with the clean target on the direct-path clock. Ideal separation, analytical σ(Δ), G = 20 dB, head on target. Lines: angular separation of 10°, 90°, and 180°; six EARS dyads, regular style, 4 s, MMHR KEMAR HRIRs; bands are ±1 SEM across dyads. At 10° the benefit crosses zero between 8.71 and 11.61 ms; at 180° it remains positive at 17.41 ms.</p>
+      <p class="fig-title">The timing of the reference affects the predicted benefit.</p>
+      <p>At 20 dB with perfect separation, the curves compare the reinforced mixture with clean speech timed to the direct sound. When we delayed the reference with the reinforcement, the mean improvement remained positive at all tested delays. See <a href="SUPPLEMENT.md#s8-reinforcement-delay-peak-gain-and-the-time-reference-of-mbstoi">Sec. S8</a> for the paired comparison.</p>
       <p class="fig-source">Source: <a href="https://github.com/joaocolombari/tiresias_aar_benchmark/blob/4be6c28f5015fdd5a53d07fab09f487bfedb393d/results/jaes-2026-12-10/paper_figures/fig05_estimate_delay.png"><code>fig05_estimate_delay.png</code></a> and <a href="https://github.com/joaocolombari/tiresias_aar_benchmark/blob/4be6c28f5015fdd5a53d07fab09f487bfedb393d/results/jaes-2026-12-10/impairment_surface/metrics/sigma_robustness_pair_scores.csv"><code>sigma_robustness_pair_scores.csv</code></a>. Benchmark run 383ae15, config 4884f9ea, results commit 4be6c28. Model prediction, not a listening test. <a href="https://brianlahr.github.io/my-portfolio/jaes-aar/media/fig05_estimate_delay.png" target="_blank" rel="noopener">Full-resolution figure</a>.</p>
     </figcaption>
   </figure>
@@ -209,7 +209,7 @@
         <header class="result-head">
           <p class="fig-number">Figure 2</p>
           <h3>The analytical attention width tracks the in-sample MBSTOI optimum</h3>
-          <p>Across source separations, the MBSTOI-best width selected on the same dyads stays close to the analytical curve, especially through 120°. Increasing the estimate delay lowers the whole surface; at 8.71 ms most of the predicted benefit is gone or negative. The analytical width is therefore kept fixed a priori, and delay is treated as a first-order impairment.</p>
+          <p>Without delay, the best fixed width was 38° in all six folds. Mean ΔMBSTOI was 0.118 with this width, 0.154 with the analytical width and 0.155 with widths selected separately for each separation. These plots use the direct sound as the time reference.</p>
         </header>
         <figure class="figure">
           <a href="https://brianlahr.github.io/my-portfolio/jaes-aar/media/fig02_sigma_policy_delay.png" target="_blank" rel="noopener" aria-label="Open Figure 2 at full resolution">
@@ -227,7 +227,7 @@
       <article class="result">
         <header class="result-head">
           <p class="fig-number">Figure 3</p>
-          <h3>Leakage and delay both remove the benefit</h3>
+          <h3>Leakage between the two voices</h3>
           <p>With the analytical width, zero estimate delay, and ideal separation, reinforcement gives the largest predicted benefit. As interferer leakage rises from ideal (∞ dB) to 0 dB, the benefit falls toward zero and the distance from the zero-delay oracle grows. The three separations share the same qualitative tolerance, but 10° has less headroom than 90° or 180°.</p>
         </header>
         <figure class="figure">
@@ -247,7 +247,7 @@
         <header class="result-head">
           <p class="fig-number">Figure 4</p>
           <h3>Speech separation with the listener facing the target</h3>
-          <p>We compared a conventional spatial mask at three window lengths with six causal neural networks. Increasing the window length improved the equivalent SDR of the mask but also delayed the reinforcement. At 17.41 ms, mean MBSTOI fell below that of the unprocessed mixture.</p>
+          <p>Increasing the window length improved the equivalent SDR of the spatial mask. At 17.41 ms, the same output yielded mean ΔMBSTOI of −0.218 with the direct reference and +0.067 with the delayed reference on a common analysis interval (Sec. S8).</p>
         </header>
         <figure class="figure">
           <a href="figures/figS4_separators_by_separation.pdf">

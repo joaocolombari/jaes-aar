@@ -25,7 +25,7 @@ For each separator, we subtracted the delayed estimate of A from the equally del
 
 Each FP32 network contributed 138 scenes per offset. FP16 and INT8 were evaluated on axis only. This gives 4,140 MBSTOI records across six networks. We averaged the placements within each pair and report means and standard errors across six pairs. Each nonrear separation therefore contributes twice as many placements as the rear direction.
 
-HASPI was evaluated in FP32, FP16 and INT8 at zero offset for 30°, 60°, 90°, 120° and 180°. Nine placements, six pairs, six networks, three precisions and three hearing profiles give 2,916 records. The columns marked B in the CSV files report changes relative to the level-matched mixture. Raw scores subtract the unprocessed score. Matched scores subtract the score obtained after amplifying the mixture to the output RMS level with the same gain at both ears. The clean reference retains its original calibration. Both measures average the two ear scores.
+HASPI was evaluated in FP32, FP16 and INT8 at zero offset for 30°, 60°, 90°, 120° and 180°. Nine placements, six pairs, six networks, three precisions and three hearing profiles give 2,916 records. The columns marked B in the CSV files report changes relative to the level-matched mixture. Raw scores subtract the unprocessed score. Matched scores subtract the score obtained after amplifying the mixture to the output RMS level with the same gain at both ears. In Figs. 3 and 4 and Table 2, the clean reference retains its original calibration. Both measures average the two ear scores.
 
 We evaluated the conventional spatial mask in FP64 on the same scenes using windows of 64, 128 and 512 samples. Its templates correspond to 0° for A and the actual direction of B. The three configurations add 1,242 MBSTOI and 486 HASPI records. No inference times were measured for MASK.
 
@@ -54,7 +54,7 @@ Mean change relative to FP32 at δ = 0° and G = 20 dB (± one standard error ac
 
 ### Arithmetic load
 
-For the networks, GFLOP/s in Tables 1 and 2 was counted with the PyTorch FLOP counter on one second of input, which counts two operations per multiply–accumulate (MAC/s = GFLOP/s / 2). For MASK it was estimated analytically from the streaming implementation, counting each elementary arithmetic or transcendental operation once. Per frame of N samples (hop H = N/2), both ears are windowed, transformed with real FFTs and resynthesized with real inverse FFTs and overlap-add (4 · 2.5 N log₂ N for the transforms, split-radix estimate, plus 6N for windowing and overlap-add). In each of the N/2 + 1 bins, the mask requires about 58 operations: two magnitudes, ILD, IPD, the distances to the two HRTF templates, the sigmoid, the recursive smoothing, the reliability test, the floor and the masking of both ears. The residual adds 2H per hop. At 44.1 kHz this gives 8.6, 9.4 and 11.1 MFLOP/s for N = 64, 128 and 512 (4.3, 4.7 and 5.6 MMAC/s), two to three orders of magnitude below the networks (1.4 to 7.9 GFLOP/s).
+For the networks, GFLOP/s in Table 1 was counted with the PyTorch FLOP counter on one second of input, which counts two operations per multiply–accumulate (MAC/s = GFLOP/s / 2). For MASK it was estimated analytically from the streaming implementation, counting each elementary arithmetic or transcendental operation once. Per frame of N samples (hop H = N/2), both ears are windowed, transformed with real FFTs and resynthesized with real inverse FFTs and overlap-add (4 · 2.5 N log₂ N for the transforms, split-radix estimate, plus 6N for windowing and overlap-add). In each of the N/2 + 1 bins, the mask requires about 58 operations: two magnitudes, ILD, IPD, the distances to the two HRTF templates, the sigmoid, the recursive smoothing, the reliability test, the floor and the masking of both ears. The residual adds 2H per hop. At 44.1 kHz this gives 8.6, 9.4 and 11.1 MFLOP/s for N = 64, 128 and 512 (4.3, 4.7 and 5.6 MMAC/s), two to three orders of magnitude below the networks (1.4 to 7.9 GFLOP/s).
 
 ### Paired comparisons between networks
 
@@ -70,7 +70,7 @@ Differences in mean ΔMBSTOI (FP32, δ = 0°, G = 20 dB) between networks, calcu
 | SMALL-RAW-JIT4 − SMALL-RAW | −0.008 ± 0.001 | 0/6 |
 | SMALL-REF-JIT4-L16 − SMALL-REF-L16 | −0.004 ± 0.001 | 0/6 |
 
-The three networks with the highest means (SMALL-REF-L16, SMALL-RAW-L16 and NET-RAW) differed by less than about one standard error of their paired differences. Shortening the window of SMALL-RAW increased the improvement in every pair. Adding the spatial reference produced a consistent but negligible change. Training with angular deviations cost a few thousandths with the listener facing A.
+The three highest means with the direct reference differed by at most 0.004. Their order changed with the timing of the reference (Sec. S8). Shortening the window of SMALL-RAW increased the improvement in every pair. Adding the spatial reference produced a consistent but negligible change. Training with angular deviations cost a few thousandths with the listener facing A.
 
 ### Target displacement
 
@@ -148,7 +148,7 @@ For timing, we ran each ONNX model on a 4-s binaural noise signal in a single ca
 
 ## S8. Reinforcement delay, peak gain and the time reference of MBSTOI
 
-The clean reference retains the timing of the direct sound (Sec. 2.2 of the paper), since the direct sound determines when each talker is heard in an acoustically open device. A delayed reinforcement presented alone is therefore penalized even though no comb filtering can occur. To separate the two effects, we compared each peak gain with the reinforcement alone at G = 20 dB, that is, without the direct sound.
+In Figs. 3 and 4 and Table 2, the clean reference retains the timing of the direct sound (Sec. 2.2 of the paper), since the direct sound determines when each talker is heard in an acoustically open device. A delayed reinforcement presented alone is therefore penalized even though no comb filtering can occur. To separate the two effects, we compared each peak gain with the reinforcement alone at G = 20 dB, that is, without the direct sound.
 
 Reduction in mean ΔMBSTOI relative to τ = 0 with perfect separation (Fig. 3 of the paper, left). Means over 18 separations within each pair of talkers, then mean ± one standard error across six pairs.
 
@@ -179,3 +179,61 @@ Mean ΔMBSTOI relative to UNPROC with symmetric leakage and no reinforcement del
 | 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
 
 At 0 dB both VSOs contain the same mixture, so the output equals the unprocessed mixture scaled by a common gain.
+
+### Changing the timing of the clean reference
+
+Table 2 uses the full 4 s. For the paired comparison below, we discarded the first 768 samples (17.41 ms) from every output and from UNPROC to give all delays the same analysis interval. This accounts for the small differences from Table 2. With the direct reference we compared output sample n with target sample n. With the delayed reference we compared the **same output** with target sample n − D at both ears. UNPROC retained the direct reference throughout. We evaluated both choices for each scene without selecting the higher score.
+
+At 20 dB peak gain, we averaged the 23 placements of B (12 separations) within each pair with the listener facing A. Values are means across six pairs. The paired change is delayed minus direct (mean ± SEM). The last two columns give the loss relative to perfect separation at the same delay and with the same reference. Networks used FP32 and MASK used FP64.
+
+| Separator | ΔMBSTOI direct | ΔMBSTOI delayed | Paired change | Loss direct | Loss delayed |
+|---|---:|---:|---:|---:|---:|
+| MASK-N64 | 0.021 | 0.034 | +0.013 ± 0.002 | 0.174 | 0.177 |
+| MASK-N128 | 0.011 | 0.055 | +0.044 ± 0.005 | 0.147 | 0.157 |
+| MASK-N512 | -0.218 | 0.067 | +0.285 ± 0.034 | 0.088 | 0.142 |
+| NET-RAW | 0.185 | 0.200 | +0.016 ± 0.001 | 0.011 | 0.011 |
+| SMALL-RAW | 0.176 | 0.191 | +0.015 ± 0.001 | 0.020 | 0.020 |
+| SMALL-RAW-JIT4 | 0.168 | 0.183 | +0.015 ± 0.001 | 0.027 | 0.028 |
+| SMALL-RAW-L16 | 0.189 | 0.190 | +0.001 ± 0.000 | 0.023 | 0.023 |
+| SMALL-REF-L16 | 0.190 | 0.191 | +0.001 ± 0.000 | 0.022 | 0.022 |
+| SMALL-REF-JIT4-L16 | 0.186 | 0.187 | +0.001 ± 0.000 | 0.026 | 0.026 |
+
+With perfect separation at 17.41 ms over the 18 separations of Fig. 3, mean ΔMBSTOI changed from −0.129 to 0.209 at 20 dB and from −0.109 to −0.114 at 6 dB. With the delayed reference, the reinforcement alone at 20 dB yielded 0.248 at both 0 and 17.41 ms.
+
+For the 11 separations of the leakage experiment, we also retained the estimate of A and obtained B by subtracting that estimate from the mixture before applying the common delay. At 20 dB with the listener facing A, the largest absolute change in mean ΔMBSTOI from symmetric leakage was below 0.001 across separations, SDRs, delays and both references. In this geometry B receives little additional gain. With the delayed reference, the lowest mean at positive SDR was 0.034 (60°, 2.5 dB, 17.41 ms).
+
+## S9. Head rotation and the timing of gain changes
+
+The listener faced B for 0.5 s, turned toward A at constant speed and then remained facing A. We included turns lasting at most 3 s. We scored the entire 4 s and the interval from movement onset through 0.5 s after arrival, extending the latter to at least 0.6 s. Both scores use A as the target throughout. The entries below are paired changes in MBSTOI relative to instantaneous control at 120°/s (mean ± SEM across pairs). Only the orientation used to set the gains was delayed.
+
+| Separation | Pairs | Transition, 40 ms | Transition, 80 ms | Transition, 200 ms | Full 4 s, 200 ms |
+|---|---:|---:|---:|---:|---:|
+| 10° | 5 | -0.087 ± 0.010 | -0.161 ± 0.026 | -0.413 ± 0.087 | -0.041 ± 0.014 |
+| 20° | 5 | -0.044 ± 0.010 | -0.088 ± 0.020 | -0.362 ± 0.074 | -0.044 ± 0.013 |
+| 30° | 6 | -0.033 ± 0.011 | -0.082 ± 0.028 | -0.270 ± 0.072 | -0.039 ± 0.011 |
+| 60° | 6 | -0.034 ± 0.007 | -0.072 ± 0.013 | -0.188 ± 0.023 | -0.042 ± 0.005 |
+| 90° | 6 | -0.029 ± 0.005 | -0.060 ± 0.010 | -0.165 ± 0.027 | -0.046 ± 0.007 |
+| 120° | 6 | -0.024 ± 0.004 | -0.050 ± 0.009 | -0.129 ± 0.017 | -0.046 ± 0.006 |
+| 180° | 6 | -0.016 ± 0.002 | -0.031 ± 0.003 | -0.077 ± 0.009 | -0.039 ± 0.006 |
+
+The runs for pair 01 (p096 and p097) at 10° and 20° did not complete. The MBSTOI calculation encountered too few frames in a transition window. Both averages at each of these separations therefore use the same five remaining pairs at every speed and delay. All other evaluated single turns use six pairs. Short windows contain few MBSTOI analysis segments. The two window lengths quantify the sensitivity of the score to the observation interval.
+
+For repeated rotations, the listener started at −φ/2 and reversed direction at each endpoint. At 10° and 120°/s the period is 167 ms. A delay close to one period can therefore give almost the same gains as instantaneous control. At 200 ms, the change in level-matched ΔHASPI over 4 s ranged from −0.027 to +0.023 across hearing profiles, velocities and the five separations tested.
+
+## S10. Binaural cues in the estimated voice
+
+We compensated the common delivery delay and compared the estimate of A with its clean binaural image using a 1,024-sample Hann window and a 256-sample hop. We retained bins where the power of A summed over both ears exceeded that of B by more than 10 dB and was within 40 dB of the peak for A. We averaged the absolute interaural level difference (ILD) error across these bins. From 100 to 1,500 Hz we divided the absolute wrapped interaural phase error by 2πf to estimate the absolute ITD error at frequency f. Values below describe the estimated signal before reinforcement. They do not measure perceived direction.
+
+| Separator | ILD error at 0° (dB) | ITD error at 0° (µs) | At 4° (µs) | At 10° (µs) |
+|---|---:|---:|---:|---:|
+| MASK-N64 | 0.47 | 13.7 | 13.4 | 13.6 |
+| MASK-N128 | 0.46 | 13.4 | 12.5 | 11.5 |
+| MASK-N512 | 0.46 | 13.1 | 12.2 | 10.8 |
+| NET-RAW | 0.28 | 3.8 | 48.2 | 123.3 |
+| SMALL-RAW | 0.43 | 5.7 | 52.9 | 130.7 |
+| SMALL-RAW-JIT4 | 0.52 | 8.2 | 8.1 | 92.6 |
+| SMALL-RAW-L16 | 0.29 | 4.1 | 53.5 | 129.8 |
+| SMALL-REF-L16 | 0.29 | 4.8 | 51.3 | 127.1 |
+| SMALL-REF-JIT4-L16 | 0.38 | 5.9 | 6.5 | 102.2 |
+
+As a control, we calculated ideal ratio masks from clean target power divided by the sum of the two clean source powers. We either summed powers across ears before calculating the mask or calculated each ear's mask separately. With A at 0°, the shared mask gave slightly smaller mean ITD errors at all three window lengths (16.0, 14.5 and 12.7 µs versus 18.9, 16.4 and 13.1 µs for 64, 128 and 512 samples). The corresponding differences in mean ΔMBSTOI with the delayed reference were +0.003, +0.003 and −0.002.
