@@ -1,0 +1,28 @@
+<article class="wrap downloads">
+<p class="kicker">Supplementary material</p>
+<h1>Data and reproducibility</h1>
+<p>Each result is a prediction for a binaural mixture. The six pairs of talkers in <a href="index.html#s1">S1</a> were used during development. We averaged repeated observations within each pair before computing the group mean and standard error.</p>
+<h2>Article results <code>jaes_005</code></h2>
+<p>The article uses the complete four-second excerpts. MBSTOI follows the direct sound. The level-matched HASPI comparison uses the unprocessed mixture amplified to the combined output level.</p>
+<ul>
+<li><a download href="network_results.csv">Separator and oracle scores</a></li>
+<li><a download href="network_quantization.csv">FP32, FP16 and INT8 comparisons</a></li>
+<li><a download href="data/sigma_policies_paper_summary.csv">Fixed and adaptive widths, including held-out pairs</a></li>
+<li><a download href="data/offsets_summary.csv">Target displacement with and without coincident talkers</a></li>
+</ul>
+<h2>Sensitivity analyses <code>jaes_006</code></h2>
+<p>The timing comparison in <a href="index.html#s8">S8</a> omits the first 768 samples for both references. The two analyses use identical outputs. The columns <code>ref0</code> and <code>refD</code> refer to the timing of the direct sound and of the reinforcement, respectively.</p>
+<ul>
+<li><a download href="data/gain_sweep_reference_summary_mean_over_separations.csv">Peak gain and reinforcement delay</a></li>
+<li><a download href="data/impairment_surface_reference_summary_by_separation.csv">Leakage and delay by angular separation</a></li>
+<li><a download href="data/separators_reference_summary.csv">Paired reference comparisons by separator</a></li>
+<li><a download href="data/tracking_turns_summary.csv">Single turns and full utterances</a></li>
+<li><a download href="data/separators_cues_summary.csv">Binaural cue errors by separator</a></li>
+<li><a download href="data/irm_reference_summary.csv">Shared and per-ear ideal ratio masks</a></li>
+<li><a download href="data/irm_cues_summary.csv">Binaural cue errors for ideal ratio masks</a></li>
+</ul>
+<p>For single turns at 10° and 20°, the transition score was unavailable for one pair. Both analysis windows use the same five pairs at those separations. See <a href="index.html#s9">S9</a> for the sample counts.</p>
+<div class="platform-block"><figure class="platform-figure">
+<img src="media/tiresias-board.jpg" alt="Tiresias REV-0 beside a one-real coin" width="1536" height="1101" loading="lazy"><figcaption>Tiresias REV-0 beside a one-real coin.</figcaption></figure>
+<div><h2>The Tiresias platform</h2><p>Tiresias is an open-source hearing aid platform developed at the University of São Paulo. The <a href="demo.html">interactive demonstration</a> runs in the browser using synthetic speech and MIT KEMAR responses. The benchmark uses EARS speech and MMHR KEMAR responses. The reported processing times were measured on a desktop CPU.</p></div></div>
+</article>

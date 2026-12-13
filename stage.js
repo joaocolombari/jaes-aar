@@ -109,7 +109,7 @@ function drawStage(canvas, pose) {
     ctx.fillStyle = '#b45309';
     ctx.font = '10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
     ctx.textAlign = 'center';
-    ctx.fillText('Δ ' + separation.toFixed(0) + '°', mx, my + 3);
+    ctx.fillText('φ ' + separation.toFixed(0) + '°', mx, my + 3);
   }
 
   function source(a, color, label) {

@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const pose={head:0,target:0,interferer:60};
-// head, Source A (target), Source B (interferer); the offset preset keeps Δ = 60°.
+// head, Source A (target), Source B (interferer); the offset preset keeps φ = 60°.
 const scenes={front:[0,0,60],offset:[0,-10,50],left:[0,0,-60]};
 const fs=44100, cache=new Map(), FADE=.045;
 let ac, ir, clockStart=0, offset=0, running=false, wanted=false, enhanced=true;
@@ -14,11 +14,8 @@ const announce=message=>{$('status').textContent=message;};
 const sigmaFor=sep=>typeof attentionSigma==='function'
   ? attentionSigma(sep) : .39982029255546003*Math.abs(angle(sep));
 
-// Network renders and shared inputs come from Brian Lahr's page; the spatial-mask
-// renders (MASK-N64/N128/N512) are served from this repository's assets/ folder.
 async function get(url) {
-  const base=url.includes('-MASK-')?'assets/':'https://brianlahr.github.io/my-portfolio/jaes-aar/assets/';
-  const r=await fetch(base+url);
+  const r=await fetch('assets/'+url);
   if(!r.ok) throw Error(url+' ('+r.status+')');
   return r.arrayBuffer();
 }
@@ -31,7 +28,7 @@ function audio(name) {
 }
 function updateStageInfo() {
   const sep=Math.abs(angle(pose.target-pose.interferer));
-  $('stageInfo').textContent='Δ '+sep.toFixed(0)+'° · σ '+(sep?sigmaFor(sep):0).toFixed(1)+'°';
+  $('stageInfo').textContent='φ '+sep.toFixed(0)+'° · σ '+(sep?sigmaFor(sep):0).toFixed(1)+'°';
 }
 function updateGeometry() {
   const free=$('scene').value==='free';

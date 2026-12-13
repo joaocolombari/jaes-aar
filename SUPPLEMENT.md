@@ -1,6 +1,6 @@
 # Supplementary methods and results
 
-[Interactive listening demonstration](https://joaocolombari.github.io/jaes-aar/) · [Separator results](network_results.csv) · [Numerical precision](network_quantization.csv)
+[Interactive listening demonstration](demo.html#listen) · [Separator results](network_results.csv) · [Numerical precision](network_quantization.csv)
 
 ## S1. Speech material and speaker allocation
 
@@ -93,17 +93,23 @@ Mean ΔMBSTOI ± one standard error across six pairs of talkers at G = 20 dB. We
 
 At 4°, both models trained with angular deviations improved over their respective counterparts in all six pairs. At 10°, their means remained near zero. Excluding the coincident direction gave 0.005 and −0.009 respectively, to three decimal places.
 
-## S3. Earlier six-second experiments
+## S3. Fixed and adaptive Gaussian widths
 
-The earlier [separator study](https://github.com/BrianLahr/jaes-special-issue-nov26) used nominal separations of 20°, 60° and 120° on either side. Its results were analyzed separately from S2.
+For each of the six pairs of talkers, we selected the Gaussian width using the other five pairs. We either selected a single width across ten angular separations or selected a width separately for each separation. Both searches used the same grid from 2° to 90° in steps of 4°. The analytical rule in [S7](#s7) requires only the angular separation.
 
-The conventional MASK control used complementary time-frequency masks and 27 pairs, comprising p096–p101 and 24 additional pairs. For analysis windows of 64, 128 and 512 samples and 50% overlap, the delivery delays were 96, 192 and 768 samples, respectively. At 20 dB, mean ΔMBSTOI was 0.024, 0.008 and −0.199, respectively. At 10 dB, the corresponding values were −0.025, −0.033 and −0.166. The current four-second MASK results in S2 use the same pairs and positions as the networks. The six-second results above use a different population.
+With perfect separation at 20 dB peak gain and no reinforcement delay, each selection of five pairs yielded a fixed width of 38°. We averaged the ten separations equally within each held-out pair.
 
-The preregistered neural comparisons used p090–p095 at all offsets and p096–p101 on axis. Only A was reinforced at the peak gain, including for displaced targets. The protocol examined model size, training with angular deviations and the spatial reference for the short window. Its noninferiority margin of 0.01 applied to the original size comparison. No such test is claimed for S2.
+| Width | Mean ΔMBSTOI ± SEM |
+|---|---:|
+| Fixed at 38° | 0.118 ± 0.015 |
+| Analytical | 0.154 ± 0.020 |
+| Selected for each separation | 0.155 ± 0.020 |
+
+The analytical width improved the mean over the fixed width by 0.036 ± 0.005. All six pairs benefited on average. The difference was largest at 10° and 20° (0.172 and 0.110). The circles in Fig. 2 show maxima of the full sample curves. The table reports performance on the held-out pair in each fold.
 
 ## S4. Listening examples
 
-The interactive demonstration uses synthetic speech and MIT KEMAR responses. The fixed examples illustrate specific listening conditions for the six networks and for MASK with windows of 64, 128 and 512 samples. The MASK examples were rendered with the separator of S2 on the demonstration scenes, using the templates of 0° for A and of the true direction of B, and are delivered at their native delays of 96, 192 and 768 samples. The offset preset maintains a 60° separation, whereas S2 moves A toward a stationary B. The free placement mode uses ideal source images. The examples do not reproduce the EARS trials or provide listener validation.
+The [interactive demonstration](demo.html#listen) uses synthetic speech and MIT KEMAR responses. The fixed examples illustrate specific listening conditions for the six networks and for MASK with windows of 64, 128 and 512 samples. The MASK examples were rendered with the separator of S2 on the demonstration scenes, using the templates of 0° for A and of the true direction of B, and are delivered at their native delays of 96, 192 and 768 samples. The offset preset maintains a 60° separation, whereas S2 moves A toward a stationary B. The free placement mode uses ideal source images. The examples do not reproduce the EARS trials or provide listener validation.
 
 ## S5. Boundary conditions of Figs. 4 and 5
 
@@ -148,7 +154,7 @@ For timing, we ran each ONNX model on a 4-s binaural noise signal in a single ca
 
 ## S8. Reinforcement delay, peak gain and the time reference of MBSTOI
 
-In Figs. 3 and 4 and Table 2, the clean reference retains the timing of the direct sound (Sec. 3.2 of the paper), since the direct sound determines when each talker is heard in an acoustically open device. A delayed reinforcement presented alone is therefore penalized even though no comb filtering can occur. To separate the two effects, we compared each peak gain with the reinforcement alone at G = 20 dB, that is, without the direct sound.
+In Figs. 3 and 4 and Table 2, the clean reference retains the timing of the direct sound (Sec. 2.2 of the paper), since the direct sound determines when each talker is heard in an acoustically open device. A delayed reinforcement presented alone is therefore penalized even though no comb filtering can occur. To separate the two effects, we compared each peak gain with the reinforcement alone at G = 20 dB, that is, without the direct sound.
 
 Reduction in mean ΔMBSTOI relative to τ = 0 with perfect separation (Fig. 3 of the paper, left). Means over 18 separations within each pair of talkers, then mean ± one standard error across six pairs.
 

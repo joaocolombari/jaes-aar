@@ -4,19 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="A JAES study companion from GMETA Audio: direct sound plus delayed, attention-weighted reinforcement, with MBSTOI predictions and a binaural listening demonstration on the Tiresias platform.">
+<meta name="description" content="A JAES study companion from GMETA Audio: direct sound plus delayed, attention-weighted reinforcement, with MBSTOI predictions and a binaural listening demonstration for the Tiresias project.">
 <meta name="author" content="João V. C. Carlet, Brian N. A. R. Lahr, Vinicius M. Pepino and Ben-Hur V. Borges">
 <meta property="og:title" content="Head-Controlled Binaural Speech Enhancement in Augmented Auditory Reality">
 <meta property="og:description" content="Direct sound, delayed reinforcement, and head-orientation attention in a binaural listening demonstration from GMETA Audio.">
 <meta property="og:type" content="article">
-<link rel="icon" href="https://brianlahr.github.io/my-portfolio/jaes-aar/media/tiresias-icon-full.png" type="image/png">
-<title>Head-Controlled Binaural Speech Enhancement in Augmented Auditory Reality · Tiresias · GMETA Audio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261211-2">
-<script defer src="stage.js?v=20261211-2"></script>
-<script defer src="app.js?v=20261212-1"></script>
+<link rel="icon" href="media/tiresias-icon-full.png" type="image/png">
+<title>Methods and results · Head-Controlled Binaural Speech Enhancement in Augmented Auditory Reality · Tiresias · GMETA Audio</title>
+<link rel="stylesheet" href="style.css?v=20261213-3">
+<script defer src="reading.js?v=20261213-3"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -24,347 +20,807 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="./" aria-label="Tiresias, a GMETA Audio project">
-      <img src="https://brianlahr.github.io/my-portfolio/jaes-aar/media/tiresias-icon-full.png" alt="" width="40" height="40">
+      <img src="media/tiresias-icon-full.png" alt="" width="40" height="40">
       <span class="brand-text"><strong>Tiresias</strong><small>GMETA Audio</small></span>
     </a>
-    <nav aria-label="Page sections">
-      <a href="#model-section">Model</a>
-      <a href="#listen">Listen</a>
-      <a href="#results">Results</a>
-      <a href="#methods">Methods</a>
-    </nav>
+    <nav aria-label="Study"><a href="index.html" aria-current="page">Methods and results</a><a href="demo.html">Interactive demonstration</a><a href="data.html">Data and reproducibility</a></nav>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero wrap" aria-labelledby="page-title">
-    <p class="kicker">GMETA Audio · Tiresias platform</p>
-    <h1 id="page-title">Head-Controlled Binaural Speech Enhancement in Augmented Auditory Reality</h1>
-    <p class="byline">João V. C. Carlet, Brian N. A. R. Lahr, Vinicius M. Pepino and Ben-Hur V. Borges</p>
-    <p class="affiliation">Universidade de São Paulo · São Carlos, Brazil</p>
-    <p class="lede">A hearing device can reinforce the talker you face while leaving the direct sound untouched. This page explains the model, lets you hear the two signal paths, and presents selected MBSTOI predictions from the JAES study: a delayed target estimate, gains up to 20 dB, and an attention width close to 0.4 of the angular source separation.</p>
-    <p class="context">Work from GMETA Audio, developed on the open Tiresias hearing-aid platform. JAES special issue on audio for extended reality, 2026.</p>
-  </section>
 
-  <figure class="figure figure-wide lead-figure">
-    <a href="figures/paper_fig3_gain_delay.pdf" aria-label="Open Figure 1 as PDF">
-      <img src="figures/paper_fig3_gain_delay.png" alt="Two panels. Left: mean delta MBSTOI against reinforcement delay for peak gains of 6, 10, 15 and 20 dB and for the reinforcement alone. Right: the same gains against leakage SDR without delay." width="1039" height="648" fetchpriority="high">
-    </a>
-    <figcaption>
-      <p class="fig-number">Figure 1</p>
-      <p class="fig-title">The timing of the reference affects the predicted benefit.</p>
-      <p>Fig. 3 of the paper. Mean ΔMBSTOI over 18 separations for four peak gains with perfect separation (left) and without reinforcement delay (right). The dashed curve represents the reinforcement alone at 20 dB. Shaded areas indicate ±1 SEM across six pairs of talkers. The clean reference follows the direct sound. When we delayed the reference with the reinforcement, the mean improvement at 20 dB remained positive at all tested delays, whereas the loss at 6 dB was unchanged. See <a href="SUPPLEMENT.md#s8-reinforcement-delay-peak-gain-and-the-time-reference-of-mbstoi">Sec. S8</a> for the paired comparison.</p>
-      <p class="fig-source">Source: benchmark run <code>jaes_005</code> (branch <a href="https://github.com/joaocolombari/tiresias_aar_benchmark/tree/codex/jaes-spatial-benchmark"><code>codex/jaes-spatial-benchmark</code></a>). Model prediction, not a listening test. <a href="figures/paper_fig3_gain_delay.pdf">PDF</a>.</p>
-    </figcaption>
-  </figure>
+<header class="paper-head"><div class="wrap intro">
+<div><p class="kicker">Journal of the Audio Engineering Society · Supplementary material</p>
+<h1>Head-Controlled Binaural Speech Enhancement in Augmented Auditory Reality</h1>
+<p class="byline">João V. C. Carlet, Brian N. A. R. Lahr, Vinicius M. Pepino and Ben-Hur V. Borges</p>
+<p class="affiliation">University of São Paulo · São Carlos, Brazil</p></div>
+<figure class="plot" id="fig-1">
+<a href="figures/paper_fig1_aar.pdf" aria-label="Open Figure 1 as PDF">
+<img src="figures/paper_fig1_aar.png" width="1750" height="528" loading="lazy" alt="Listening geometry and reinforcement of the two voices."></a>
+<figcaption><a href="figures/paper_fig1_aar.pdf">Fig. 1 · PDF</a> Listening geometry and reinforcement of the two voices.</figcaption></figure></div></header>
+<div class="wrap reading">
+<aside class="contents" id="contents"><h2>Supplementary material</h2>
+<nav aria-label="Supplementary sections"><a href="#s1"><span>S1</span>Speech material</a><a href="#s2"><span>S2</span>Separators</a><a href="#s3"><span>S3</span>Gaussian widths</a><a href="#s4"><span>S4</span>Listening examples</a><a href="#s5"><span>S5</span>Leakage and delay</a><a href="#s6"><span>S6</span>Equivalent SDR</a><a href="#s7"><span>S7</span>Model and training</a><a href="#s8"><span>S8</span>Time reference</a><a href="#s9"><span>S9</span>Head rotation</a><a href="#s10"><span>S10</span>Binaural cues</a></nav>
+<a class="listen-link" href="demo.html#listen">▶ &nbsp; Listen to the scene</a></aside>
+<article class="study-text"><p class="summary">A listener turns toward one of two talkers. How much does reinforcing that voice help when the listener also hears it directly? We compare <a href="#s2">causal separators</a>, examine how <a href="#s8">timing affects predicted intelligibility</a> and follow the listener through <a href="#s9">a change of interlocutor</a>.</p>
+<section id="s1" class="study"><h2><a href="#s1">S1.</a> Speech material and speaker allocation</h2>
+<p>The six evaluation pairs were fixed before varying the geometry. We used the first four seconds of each six-second excerpt of regular speech from EARS. Both recordings were resampled to 44.1 kHz and normalized to the same RMS level before filtering with the KEMAR responses. The excerpt selection is recorded in the benchmark manifest <code>configs/manifests/jaes_kemar_g20_brian_val6_speech.json</code>.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table in S1"><table>
+<thead>
+<tr>
+<th scope="col">Pair</th>
+<th scope="col">Talker A</th>
+<th scope="col">Talker B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>p096</td>
+<td>p097</td>
+</tr>
+<tr>
+<td>02</td>
+<td>p098</td>
+<td>p099</td>
+</tr>
+<tr>
+<td>03</td>
+<td>p100</td>
+<td>p101</td>
+</tr>
+<tr>
+<td>04</td>
+<td>p090</td>
+<td>p091</td>
+</tr>
+<tr>
+<td>05</td>
+<td>p092</td>
+<td>p093</td>
+</tr>
+<tr>
+<td>06</td>
+<td>p094</td>
+<td>p095</td>
+</tr>
+</tbody>
+</table></div>
+<p>Training used p001–p081 and checkpoint selection used p082–p089. The six pairs above were used throughout development. They do not constitute an independent final test. Speakers p102–p107 are excluded from the results reported here.</p>
+</section><section id="s2" class="study"><h2><a href="#s2">S2.</a> Integrated separator evaluation</h2>
+<p>The head remained at 0°. Talker B was placed on either side at 10°, 20°, 30°, 40°, 60°, 80°, 90°, 100°, 120°, 140°, 160° or 180°. The rear position was included once, giving 23 placements. We moved A toward B by 0°, 4° or 10°. The Gaussian width depended on the nominal separation. The gain of A depended on its actual azimuth. At the smallest nominal separation the largest displacement places both talkers at the same azimuth. This condition was retained.</p>
+<p>For each separator, we subtracted the delayed estimate of A from the equally delayed mixture to obtain the residual for B. Both signals received their respective excess gains at a peak gain of 20 dB. We added the reinforcement to the undelayed mixture. The matched oracle used the clean contributions at the same delivery delay.</p>
+<p>Each FP32 network contributed 138 scenes per offset. FP16 and INT8 were evaluated on axis only. This gives 4,140 MBSTOI records across six networks. We averaged the placements within each pair and report means and standard errors across six pairs. Each nonrear separation therefore contributes twice as many placements as the rear direction.</p>
+<p>HASPI was evaluated in FP32, FP16 and INT8 at zero offset for 30°, 60°, 90°, 120° and 180°. Nine placements, six pairs, six networks, three precisions and three hearing profiles give 2,916 records. The columns marked B in the CSV files report changes relative to the level-matched mixture. Raw scores subtract the unprocessed score. Matched scores subtract the score obtained after amplifying the mixture to the output RMS level with the same gain at both ears. In Figs. 3 and 4 and Table 2, the clean reference retains its original calibration. Both measures average the two ear scores.</p>
+<p>We evaluated the conventional spatial mask in FP64 on the same scenes using windows of 64, 128 and 512 samples. Its templates correspond to 0° for A and the actual direction of B. The three configurations add 1,242 MBSTOI and 486 HASPI records. No inference times were measured for MASK.</p>
+<p>Each MASK frame uses one window and a 50% hop, so the delivery delays are 96, 192 and 768 samples. The posterior probability of A in each bin is smoothed recursively across frames, p(t) = c·p(t−1) + (1 − c)·p̂(t), with c = 0.5 per 256-sample hop. For a hop of h samples, the coefficient was rescaled to c^(h/256) so that the time constant remained 256/ln 2 ≈ 369 samples (8.4 ms). The memory of MASK therefore extends beyond the single frame listed in Table 1 of the paper.</p>
+<p><a href="figures/figS4_separators_by_separation.pdf">Fig. S4 (PDF)</a> shows the mean change in MBSTOI relative to the unprocessed mixture at each angular separation for the networks (left) and MASK (right). The listener faces A at a peak gain of 20 dB. The solid black curve represents perfect separation without delay (ORACLE₀) and the dotted curves perfect separation at each separator's delay (ORACLE<sub>D</sub>). Shaded areas indicate ±1 SEM across six pairs of talkers.</p><figure class="plot" id="fig-s4">
+<a href="figures/figS4_separators_by_separation.pdf" aria-label="Open Figure S4 as PDF">
+<img src="figures/figS4_separators_by_separation.png" width="2104" height="1084" loading="lazy" alt="Mean ΔMBSTOI by angular separation for the networks and MASK."></a>
+<figcaption><a href="figures/figS4_separators_by_separation.pdf">Fig. S4 · PDF</a> Mean ΔMBSTOI by angular separation for the networks and MASK.</figcaption></figure>
+<p>HASPI internally aligns the signals for all configurations. Level matching controls for overall amplification. Neither procedure removes spectral changes due to superposition. Delayed oracle rows in the CSV contain MBSTOI only. The ideal HASPI reference uses zero delay.</p>
+<h3 id="haspi-and-the-delivery-delay">HASPI and the delivery delay</h3>
+<p>HASPI version 2 first aligns the whole processed signal with the reference and then aligns the envelope in each auditory band within ±100 ms. At G = 20 dB the delayed reinforcement predominates over the direct sound, so the alignment compensates most of the delivery delay. ΔHASPI therefore follows the quality of the estimates rather than their delay. For MASK, increasing the window from 64 to 512 samples raised the median equivalent SDR from 4.7 to 8.9 dB. Over the same range, the mean level-matched ΔHASPI for N3 increased from 0.079 to 0.288, whereas the mean ΔMBSTOI decreased from +0.024 to −0.214. ΔMBSTOI is evaluated against the time reference of the direct sound (Sec. S8). The HASPI values for MASK-N128 and MASK-N512 should be read as measures of separation quality, not of the benefit expected with their delays. The same applies, to a much smaller extent, to the networks (D = 24 or 96 samples). At those delays, ORACLE<sub>D</sub> lost only 0.001 to 0.017 in mean MBSTOI relative to ORACLE<sub>0</sub>.</p>
+<h3 id="numerical-precision">Numerical precision</h3>
+<p>Mean change relative to FP32 at δ = 0° and G = 20 dB (± one standard error across six pairs of talkers); the complete values are in the <a href="network_quantization.csv">precision comparison</a>. FP16 nearly halved the file size of every network and changed mean ΔMBSTOI and mean level-matched ΔHASPI by less than 0.001. RTF increased in FP16 (for example, from 0.025 to 0.058 for SMALL-RAW) on the processor used.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table in S2"><table>
 
-  <section id="model-section" class="section wrap" aria-labelledby="model-title">
-    <div class="section-head">
-      <p class="kicker">Model</p>
-      <h2 id="model-title">Direct sound, delayed reinforcement, and attention</h2>
-      <p class="section-lede">The direct binaural mixture reaches the listener on its own clock. The device estimates the attended source and adds a delayed, amplified copy. Head orientation decides how much reinforcement each source receives.</p>
-    </div>
+<thead>
+<tr>
+<th scope="col">Network</th>
+<th scope="col" style="text-align: right;">FP16 size (MB)</th>
+<th scope="col" style="text-align: right;">INT8 size (MB)</th>
+<th scope="col" style="text-align: right;">ΔMBSTOI, INT8 − FP32</th>
+<th scope="col" style="text-align: right;">ΔHASPI NH, INT8 − FP32</th>
+<th scope="col" style="text-align: right;">ΔHASPI N3, INT8 − FP32</th>
+<th scope="col" style="text-align: right;">ΔHASPI S2, INT8 − FP32</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NET-RAW</td>
+<td style="text-align: right;">5.96</td>
+<td style="text-align: right;">3.45</td>
+<td style="text-align: right;">−0.018 ± 0.008</td>
+<td style="text-align: right;">−0.013 ± 0.010</td>
+<td style="text-align: right;">−0.009 ± 0.007</td>
+<td style="text-align: right;">−0.007 ± 0.014</td>
+</tr>
+<tr>
+<td>SMALL-RAW</td>
+<td style="text-align: right;">1.17</td>
+<td style="text-align: right;">0.84</td>
+<td style="text-align: right;">−0.012 ± 0.006</td>
+<td style="text-align: right;">−0.007 ± 0.006</td>
+<td style="text-align: right;">−0.006 ± 0.005</td>
+<td style="text-align: right;">−0.012 ± 0.010</td>
+</tr>
+<tr>
+<td>SMALL-RAW-JIT4</td>
+<td style="text-align: right;">1.17</td>
+<td style="text-align: right;">0.84</td>
+<td style="text-align: right;">−0.012 ± 0.006</td>
+<td style="text-align: right;">−0.010 ± 0.008</td>
+<td style="text-align: right;">−0.007 ± 0.005</td>
+<td style="text-align: right;">−0.015 ± 0.013</td>
+</tr>
+<tr>
+<td>SMALL-RAW-L16</td>
+<td style="text-align: right;">1.12</td>
+<td style="text-align: right;">0.78</td>
+<td style="text-align: right;">−0.012 ± 0.005</td>
+<td style="text-align: right;">−0.017 ± 0.009</td>
+<td style="text-align: right;">−0.007 ± 0.003</td>
+<td style="text-align: right;">−0.011 ± 0.010</td>
+</tr>
+<tr>
+<td>SMALL-REF-L16</td>
+<td style="text-align: right;">1.16</td>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">−0.013 ± 0.005</td>
+<td style="text-align: right;">−0.012 ± 0.006</td>
+<td style="text-align: right;">−0.004 ± 0.004</td>
+<td style="text-align: right;">−0.008 ± 0.014</td>
+</tr>
+<tr>
+<td>SMALL-REF-JIT4-L16</td>
+<td style="text-align: right;">1.16</td>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">−0.015 ± 0.005</td>
+<td style="text-align: right;">−0.016 ± 0.009</td>
+<td style="text-align: right;">−0.001 ± 0.009</td>
+<td style="text-align: right;">−0.010 ± 0.013</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="arithmetic-load">Arithmetic load</h3>
+<p>For the networks, GFLOP/s in Table 1 was counted with the PyTorch FLOP counter on one second of input, which counts two operations per multiply–accumulate (MAC/s = GFLOP/s / 2). For MASK it was estimated analytically from the streaming implementation, counting each elementary arithmetic or transcendental operation once. Per frame of N samples (hop H = N/2), both ears are windowed, transformed with real FFTs and resynthesized with real inverse FFTs and overlap-add (4 · 2.5 N log₂ N for the transforms, split-radix estimate, plus 6N for windowing and overlap-add). In each of the N/2 + 1 bins, the mask requires about 58 operations: two magnitudes, ILD, IPD, the distances to the two HRTF templates, the sigmoid, the recursive smoothing, the reliability test, the floor and the masking of both ears. The residual adds 2H per hop. At 44.1 kHz this gives 8.6, 9.4 and 11.1 MFLOP/s for N = 64, 128 and 512 (4.3, 4.7 and 5.6 MMAC/s), two to three orders of magnitude below the networks (1.4 to 7.9 GFLOP/s).</p>
+<h3 id="paired-comparisons-between-networks">Paired comparisons between networks</h3>
+<p>Differences in mean ΔMBSTOI (FP32, δ = 0°, G = 20 dB) between networks, calculated within each pair of talkers. We report the mean ± one standard error of the paired differences across six pairs and the number of pairs in which the difference was positive.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table in S2"><table>
+<thead>
+<tr>
+<th scope="col">Comparison</th>
+<th scope="col" style="text-align: right;">Mean difference</th>
+<th scope="col" style="text-align: right;">Positive pairs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SMALL-REF-L16 − NET-RAW</td>
+<td style="text-align: right;">+0.004 ± 0.003</td>
+<td style="text-align: right;">5/6</td>
+</tr>
+<tr>
+<td>SMALL-RAW-L16 − NET-RAW</td>
+<td style="text-align: right;">+0.003 ± 0.003</td>
+<td style="text-align: right;">5/6</td>
+</tr>
+<tr>
+<td>SMALL-REF-L16 − SMALL-RAW-L16</td>
+<td style="text-align: right;">+0.001 ± 0.000</td>
+<td style="text-align: right;">6/6</td>
+</tr>
+<tr>
+<td>SMALL-RAW-L16 − SMALL-RAW</td>
+<td style="text-align: right;">+0.012 ± 0.003</td>
+<td style="text-align: right;">6/6</td>
+</tr>
+<tr>
+<td>NET-RAW − SMALL-RAW</td>
+<td style="text-align: right;">+0.009 ± 0.001</td>
+<td style="text-align: right;">6/6</td>
+</tr>
+<tr>
+<td>SMALL-RAW-JIT4 − SMALL-RAW</td>
+<td style="text-align: right;">−0.008 ± 0.001</td>
+<td style="text-align: right;">0/6</td>
+</tr>
+<tr>
+<td>SMALL-REF-JIT4-L16 − SMALL-REF-L16</td>
+<td style="text-align: right;">−0.004 ± 0.001</td>
+<td style="text-align: right;">0/6</td>
+</tr>
+</tbody>
+</table></div>
+<p>The three highest means with the direct reference differed by at most 0.004. Their order changed with the timing of the reference (Sec. S8). Shortening the window of SMALL-RAW increased the improvement in every pair. Adding the spatial reference produced a consistent but negligible change. Training with angular deviations cost a few thousandths with the listener facing A.</p>
+<h3 id="target-displacement">Target displacement</h3>
+<p>Mean ΔMBSTOI ± one standard error across six pairs of talkers at G = 20 dB. We averaged the 23 placements of B within each pair. The networks ran in FP32. D is the reinforcement delay in samples at 44.1 kHz. The oracle rows give the scores for perfect separation at the indicated delay.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table in S2"><table>
 
-    <div class="model-grid">
-      <div class="model-text">
-        <p>The direct path is never delayed or equalized. It carries both talkers and preserves the natural arrival time of the scene. The reinforced path adds the target estimate, delayed by <em>D</em> and scaled by an excess gain.</p>
-        <p>The gain is set by the angular distance between the head direction and each source. A Gaussian attention lobe centered on the head gives the attended source full gain and attenuates the interferer. For a source at angle <em>α</em>, <em>a</em> = exp(−α²/2σ²); the width σ is tied to the angular separation Δ.</p>
-        <p>The paper fixes the analytical width near 0.4Δ through 120° and uses an exact circular optimum above 120°, where the lobe starts to wrap around the head. The table gives the resulting values, checked against João Colombari's implementation and CSV.</p>
-        <p>Two impairments compete with the benefit: the delay of the estimate and the leakage of the interferer into that estimate. The next sections show both, first in the listening demo and then in the selected predictions.</p>
-      </div>
+<thead>
+<tr>
+<th scope="col">Separator</th>
+<th scope="col" style="text-align: right;">D (samples)</th>
+<th scope="col" style="text-align: right;">0°</th>
+<th scope="col" style="text-align: right;">4°</th>
+<th scope="col" style="text-align: right;">10°</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MASK-N64</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">+0.024 ± 0.010</td>
+<td style="text-align: right;">+0.021 ± 0.010</td>
+<td style="text-align: right;">+0.014 ± 0.008</td>
+</tr>
+<tr>
+<td>MASK-N128</td>
+<td style="text-align: right;">192</td>
+<td style="text-align: right;">+0.015 ± 0.018</td>
+<td style="text-align: right;">+0.013 ± 0.017</td>
+<td style="text-align: right;">+0.010 ± 0.016</td>
+</tr>
+<tr>
+<td>MASK-N512</td>
+<td style="text-align: right;">768</td>
+<td style="text-align: right;">-0.214 ± 0.044</td>
+<td style="text-align: right;">-0.206 ± 0.042</td>
+<td style="text-align: right;">-0.178 ± 0.036</td>
+</tr>
+<tr>
+<td>NET-RAW</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">+0.186 ± 0.030</td>
+<td style="text-align: right;">+0.083 ± 0.028</td>
+<td style="text-align: right;">−0.063 ± 0.017</td>
+</tr>
+<tr>
+<td>SMALL-RAW</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">+0.177 ± 0.030</td>
+<td style="text-align: right;">+0.067 ± 0.027</td>
+<td style="text-align: right;">−0.065 ± 0.018</td>
+</tr>
+<tr>
+<td>SMALL-RAW-JIT4</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">+0.170 ± 0.029</td>
+<td style="text-align: right;">+0.175 ± 0.029</td>
+<td style="text-align: right;">+0.005 ± 0.024</td>
+</tr>
+<tr>
+<td>ORACLE<sub>D</sub></td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">+0.197 ± 0.031</td>
+<td style="text-align: right;">+0.195 ± 0.030</td>
+<td style="text-align: right;">+0.168 ± 0.026</td>
+</tr>
+<tr>
+<td>SMALL-RAW-L16</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">+0.189 ± 0.027</td>
+<td style="text-align: right;">+0.059 ± 0.023</td>
+<td style="text-align: right;">−0.054 ± 0.019</td>
+</tr>
+<tr>
+<td>SMALL-REF-L16</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">+0.190 ± 0.027</td>
+<td style="text-align: right;">+0.059 ± 0.025</td>
+<td style="text-align: right;">−0.063 ± 0.019</td>
+</tr>
+<tr>
+<td>SMALL-REF-JIT4-L16</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">+0.186 ± 0.027</td>
+<td style="text-align: right;">+0.190 ± 0.026</td>
+<td style="text-align: right;">−0.009 ± 0.024</td>
+</tr>
+<tr>
+<td>ORACLE<sub>D</sub></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">+0.213 ± 0.029</td>
+<td style="text-align: right;">+0.211 ± 0.028</td>
+<td style="text-align: right;">+0.185 ± 0.025</td>
+</tr>
+<tr>
+<td>ORACLE<sub>0</sub></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+0.214 ± 0.029</td>
+<td style="text-align: right;">+0.215 ± 0.029</td>
+<td style="text-align: right;">+0.192 ± 0.026</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 4°, both models trained with angular deviations improved over their respective counterparts in all six pairs. At 10°, their means remained near zero. Excluding the coincident direction gave 0.005 and −0.009 respectively, to three decimal places.</p>
+</section><section id="s3" class="study"><h2><a href="#s3">S3.</a> Fixed and adaptive Gaussian widths</h2>
+<p>For each of the six pairs of talkers, we selected the Gaussian width using the other five pairs. We either selected a single width across ten angular separations or selected a width separately for each separation. Both searches used the same grid from 2° to 90° in steps of 4°. The analytical rule in <a href="#s7">S7</a> requires only the angular separation.</p>
+<p>With perfect separation at 20 dB peak gain and no reinforcement delay, each selection of five pairs yielded a fixed width of 38°. We averaged the ten separations equally within each held-out pair.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table in S3"><table>
+<thead>
+<tr>
+<th scope="col">Width</th>
+<th scope="col" style="text-align: right;">Mean ΔMBSTOI ± SEM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed at 38°</td>
+<td style="text-align: right;">0.118 ± 0.015</td>
+</tr>
+<tr>
+<td>Analytical</td>
+<td style="text-align: right;">0.154 ± 0.020</td>
+</tr>
+<tr>
+<td>Selected for each separation</td>
+<td style="text-align: right;">0.155 ± 0.020</td>
+</tr>
+</tbody>
+</table></div>
+<p>The analytical width improved the mean over the fixed width by 0.036 ± 0.005. All six pairs benefited on average. The difference was largest at 10° and 20° (0.172 and 0.110). The circles in Fig. 2 show maxima of the full sample curves. The table reports performance on the held-out pair in each fold.</p>
+<figure class="plot" id="fig-2">
+<a href="figures/paper_fig2_sigma_policy_delay.pdf" aria-label="Open Figure 2 as PDF">
+<img src="figures/paper_fig2_sigma_policy_delay.png" width="1039" height="559" loading="lazy" alt="Mean ΔMBSTOI by Gaussian width and angular separation. Circles mark the observed maxima and the dashed curve gives the analytical width."></a>
+<figcaption><a href="figures/paper_fig2_sigma_policy_delay.pdf">Fig. 2 · PDF</a> Mean ΔMBSTOI by Gaussian width and angular separation. Circles mark the observed maxima and the dashed curve gives the analytical width.</figcaption></figure></section><section id="s4" class="study"><h2><a href="#s4">S4.</a> Listening examples</h2>
+<p>The <a href="demo.html#listen">interactive demonstration</a> uses synthetic speech and MIT KEMAR responses. The fixed examples illustrate specific listening conditions for the six networks and for MASK with windows of 64, 128 and 512 samples. The MASK examples were rendered with the separator of S2 on the demonstration scenes, using the templates of 0° for A and of the true direction of B, and are delivered at their native delays of 96, 192 and 768 samples. The offset preset maintains a 60° separation, whereas S2 moves A toward a stationary B. The free placement mode uses ideal source images. The examples do not reproduce the EARS trials or provide listener validation.</p>
+<a class="action" href="demo.html#listen">Listen to the two paths →</a></section><section id="s5" class="study"><h2><a href="#s5">S5.</a> Boundary conditions of Figs. 4 and 5</h2>
+<p>Figs. S1 and S2 show the two boundary conditions of Fig. 4 of the paper at 10°, 90° and 180°, at a peak gain of 20 dB. Panels (a) give the change relative to the unprocessed mixture (UNPROC). Panels (b) give the change relative to perfect separation without reinforcement delay (ORACLE₀). Shaded areas indicate ±1 SEM across six pairs of talkers.</p>
+<p>Fig. S1. Effect of reinforcement delay on MBSTOI with perfect separation: <a href="figures/figS1a_delay_vs_unproc.pdf">(a) vs. UNPROC (PDF)</a>, <a href="figures/figS1b_delay_vs_oracle0.pdf">(b) vs. ORACLE₀ (PDF)</a>.</p><figure class="plot" id="fig-s1a">
+<a href="figures/figS1a_delay_vs_unproc.pdf" aria-label="Open Figure S1a as PDF">
+<img src="figures/figS1a_delay_vs_unproc.png" width="1039" height="559" loading="lazy" alt="Reinforcement delay relative to UNPROC."></a>
+<figcaption><a href="figures/figS1a_delay_vs_unproc.pdf">Fig. S1a · PDF</a> Reinforcement delay relative to UNPROC.</figcaption></figure><figure class="plot" id="fig-s1b">
+<a href="figures/figS1b_delay_vs_oracle0.pdf" aria-label="Open Figure S1b as PDF">
+<img src="figures/figS1b_delay_vs_oracle0.png" width="1039" height="559" loading="lazy" alt="Reinforcement delay relative to ORACLE₀."></a>
+<figcaption><a href="figures/figS1b_delay_vs_oracle0.pdf">Fig. S1b · PDF</a> Reinforcement delay relative to ORACLE₀.</figcaption></figure>
+<p>Fig. S2. Effect of symmetric leakage on MBSTOI with no reinforcement delay: <a href="figures/figS2a_leakage_vs_unproc.pdf">(a) vs. UNPROC (PDF)</a>, <a href="figures/figS2b_leakage_vs_oracle0.pdf">(b) vs. ORACLE₀ (PDF)</a>.</p><figure class="plot" id="fig-s2a">
+<a href="figures/figS2a_leakage_vs_unproc.pdf" aria-label="Open Figure S2a as PDF">
+<img src="figures/figS2a_leakage_vs_unproc.png" width="1039" height="559" loading="lazy" alt="Symmetric leakage relative to UNPROC."></a>
+<figcaption><a href="figures/figS2a_leakage_vs_unproc.pdf">Fig. S2a · PDF</a> Symmetric leakage relative to UNPROC.</figcaption></figure><figure class="plot" id="fig-s2b">
+<a href="figures/figS2b_leakage_vs_oracle0.pdf" aria-label="Open Figure S2b as PDF">
+<img src="figures/figS2b_leakage_vs_oracle0.png" width="1039" height="559" loading="lazy" alt="Symmetric leakage relative to ORACLE₀."></a>
+<figcaption><a href="figures/figS2b_leakage_vs_oracle0.pdf">Fig. S2b · PDF</a> Symmetric leakage relative to ORACLE₀.</figcaption></figure>
+<p><a href="figures/figS3_haspi_leakage_vs_oracle0.pdf">Fig. S3 (PDF)</a>. Effect of symmetric leakage on HASPI relative to ORACLE₀, averaged over five separations with no reinforcement delay, before (left) and after (right) level matching. Fig. 5 of the paper gives the change relative to UNPROC.</p><figure class="plot" id="fig-s3">
+<a href="figures/figS3_haspi_leakage_vs_oracle0.pdf" aria-label="Open Figure S3 as PDF">
+<img src="figures/figS3_haspi_leakage_vs_oracle0.png" width="2104" height="603" loading="lazy" alt="HASPI relative to ORACLE₀ before and after level matching."></a>
+<figcaption><a href="figures/figS3_haspi_leakage_vs_oracle0.pdf">Fig. S3 · PDF</a> HASPI relative to ORACLE₀ before and after level matching.</figcaption></figure>
+<figure class="plot" id="fig-5">
+<a href="figures/paper_fig5_haspi.pdf" aria-label="Open Figure 5 as PDF">
+<img src="figures/paper_fig5_haspi.png" width="1450" height="905" loading="lazy" alt="Mean ΔHASPI relative to UNPROC at its original level and after level matching."></a>
+<figcaption><a href="figures/paper_fig5_haspi.pdf">Fig. 5 · PDF</a> Mean ΔHASPI relative to UNPROC at its original level and after level matching.</figcaption></figure></section><section id="s6" class="study"><h2><a href="#s6">S6.</a> Equivalent SDR and comparison with symmetric leakage</h2>
+<p>We fitted the estimate of A at each ear to a linear combination of the two clean contributions delayed by the separator's delivery delay. Let a and b denote the least-squares coefficients of A and B. For each ear we calculated the squared ratio (b/a)² and the ratio of residual energy to the energy of the fitted signal. For each ratio separately, we averaged its value in decibels across ears. We converted both averages back to linear units, added them and expressed the reciprocal in decibels. Under symmetric leakage, a = 1, b = κ and the residual vanishes, giving −20 log₁₀ κ dB.</p>
+<p><a href="figures/figS5_separators_leakage.pdf">Fig. S5 (PDF)</a> compares the spatial mask (FP64) and networks (FP32) at their nominal delays with symmetric leakage at zero delay. We retained the 11 separations common to both experiments, excluding 30° from the 12 separations in Table 2. We computed the median equivalent SDR and mean change in MBSTOI within each pair before taking the median and mean, respectively, across pairs. Error bars indicate ±1 SEM. The right panel enlarges the region occupied by the networks. The difference from the simulated curve includes the effect of delay as well as differences in the nature of the estimation errors.</p><figure class="plot" id="fig-s5">
+<a href="figures/figS5_separators_leakage.pdf" aria-label="Open Figure S5 as PDF">
+<img src="figures/figS5_separators_leakage.png" width="2104" height="875" loading="lazy" alt="Equivalent SDR and ΔMBSTOI compared with symmetric leakage."></a>
+<figcaption><a href="figures/figS5_separators_leakage.pdf">Fig. S5 · PDF</a> Equivalent SDR and ΔMBSTOI compared with symmetric leakage.</figcaption></figure>
+</section><section id="s7" class="study"><h2><a href="#s7">S7.</a> Gaussian width, spatial reference and training</h2>
+<p>For talkers at 0 and φ, let r = σ/φ. For φ ≤ 120°, integration of the mean TIR improvement over the interval from −φ/2 to φ/2 gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mover><mrow><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">R</mi></mrow></mrow><mo accent="true">¯</mo></mover><mi>G</mi></mfrac><mo>=</mo><mi>r</mi><msqrt><mfrac><mi>π</mi><mn>2</mn></mfrac></msqrt><mrow><mo stretchy="true" form="prefix">[</mo><mn>3</mn><mi mathvariant="normal">erf</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msqrt><mn>2</mn></msqrt><mi>r</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi mathvariant="normal">erf</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>3</mn><mrow><mn>2</mn><msqrt><mn>2</mn></msqrt><mi>r</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{\overline{\Delta\mathrm{TIR}}}{G} =
+r\sqrt{\frac{\pi}{2}}\left[
+3\operatorname{erf}\left(\frac{1}{2\sqrt{2}r}\right)-
+\operatorname{erf}\left(\frac{3}{2\sqrt{2}r}\right)\right].</annotation></semantics></math></p>
+<p>Maximizing this expression gives r ≈ 0.3998. For φ &gt; 120°, the distance to B exceeds 180° along the unwrapped arc for head azimuths θ below φ − 180°. In that portion of the integral we use 360° − φ + θ instead of φ − θ. Numerical maximization gives r ≈ 0.33 at φ = 180°.</p>
+<p>The additional input to the REF networks was</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo stretchy="false" form="prefix">[</mo><mi>n</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mrow><mn>0</mn><mo>,</mo><mi>R</mi></mrow></msub><mo>*</mo><msub><mi>d</mi><mi>L</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">[</mo><mi>n</mi><mo stretchy="false" form="postfix">]</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mrow><mn>0</mn><mo>,</mo><mi>L</mi></mrow></msub><mo>*</mo><msub><mi>d</mi><mi>R</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">[</mo><mi>n</mi><mo stretchy="false" form="postfix">]</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">u[n]=(h_{0,R}*d_L)[n]-(h_{0,L}*d_R)[n],</annotation></semantics></math></p>
+<p>where the two 307-sample impulse responses correspond to the frontal direction. The contribution of a frontal source cancels because convolution is commutative. This is a blocking matrix of the type used in generalized sidelobe cancellers (Griffiths and Jim, 1982, and Gannot et al., 2001).</p>
+<p>During training, B was more than 10° from the frontal direction and the input TIR was drawn uniformly between −5 and 5 dB. We used AdamW with an initial learning rate of 0.001, batches of eight mixtures and 1,000 updates per epoch. We retained the checkpoint with the lowest validation loss over 60 epochs. Each training target was delayed by D samples.</p>
+<p>For timing, we ran each ONNX model on a 4-s binaural noise signal in a single call to ONNX Runtime on one AMD x86-64 CPU thread. We divided the median execution time after one warm-up by the signal duration. The <a href="network_quantization.csv">precision comparison</a> includes all FP16 measurements.</p>
+</section><section id="s8" class="study"><h2><a href="#s8">S8.</a> Reinforcement delay, peak gain and the time reference of MBSTOI</h2>
+<p>In Figs. 3 and 4 and Table 2, the clean reference retains the timing of the direct sound (Sec. 2.2 of the paper), since the direct sound determines when each talker is heard in an acoustically open device. A delayed reinforcement presented alone is therefore penalized even though no comb filtering can occur. To separate the two effects, we compared each peak gain with the reinforcement alone at G = 20 dB, that is, without the direct sound.</p>
+<figure class="plot" id="fig-3">
+<a href="figures/paper_fig3_gain_delay.pdf" aria-label="Open Figure 3 as PDF">
+<img src="figures/paper_fig3_gain_delay.png" width="1039" height="648" loading="lazy" alt="Reinforcement delay and symmetric leakage at four peak gains. The dashed curve represents reinforcement alone at 20 dB."></a>
+<figcaption><a href="figures/paper_fig3_gain_delay.pdf">Fig. 3 · PDF</a> Reinforcement delay and symmetric leakage at four peak gains. The dashed curve represents reinforcement alone at 20 dB.</figcaption></figure><p>Reduction in mean ΔMBSTOI relative to τ = 0 with perfect separation (Fig. 3 of the paper, left). Means over 18 separations within each pair of talkers, then mean ± one standard error across six pairs.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table in S8"><table>
 
-      <aside class="equation-panel" aria-label="Signal model">
-        <p class="eq-label">Signal at the ears</p>
-        <p class="eq">y[n] = d[n] + (g − 1) z[n − D]</p>
-        <p class="eq">g = 10<sup>G/20</sup>, G ≤ 20 dB</p>
-        <p class="eq">a<sub>j</sub> = exp(−α<sub>j</sub><sup>2</sup> / 2σ<sup>2</sup>)</p>
-        <p class="eq-note"><em>d</em> direct mixture · <em>z</em> target estimate · <em>D</em> reinforcement delay · <em>α</em> source angle from the head · σ attention width</p>
-      </aside>
-    </div>
+<thead>
+<tr>
+<th scope="col" style="text-align: right;">τ (ms)</th>
+<th scope="col" style="text-align: right;">G = 6 dB</th>
+<th scope="col" style="text-align: right;">G = 10 dB</th>
+<th scope="col" style="text-align: right;">G = 15 dB</th>
+<th scope="col" style="text-align: right;">G = 20 dB</th>
+<th scope="col" style="text-align: right;">Reinforcement alone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1.45</td>
+<td style="text-align: right;">−0.119 ± 0.009</td>
+<td style="text-align: right;">−0.051 ± 0.003</td>
+<td style="text-align: right;">−0.018 ± 0.000</td>
+<td style="text-align: right;">−0.009 ± 0.001</td>
+<td style="text-align: right;">−0.008 ± 0.001</td>
+</tr>
+<tr>
+<td style="text-align: right;">2.18</td>
+<td style="text-align: right;">−0.156 ± 0.012</td>
+<td style="text-align: right;">−0.067 ± 0.004</td>
+<td style="text-align: right;">−0.028 ± 0.001</td>
+<td style="text-align: right;">−0.018 ± 0.002</td>
+<td style="text-align: right;">−0.017 ± 0.002</td>
+</tr>
+<tr>
+<td style="text-align: right;">4.35</td>
+<td style="text-align: right;">−0.128 ± 0.005</td>
+<td style="text-align: right;">−0.088 ± 0.003</td>
+<td style="text-align: right;">−0.061 ± 0.006</td>
+<td style="text-align: right;">−0.056 ± 0.007</td>
+<td style="text-align: right;">−0.059 ± 0.006</td>
+</tr>
+<tr>
+<td style="text-align: right;">5.80</td>
+<td style="text-align: right;">−0.151 ± 0.009</td>
+<td style="text-align: right;">−0.122 ± 0.005</td>
+<td style="text-align: right;">−0.093 ± 0.009</td>
+<td style="text-align: right;">−0.088 ± 0.010</td>
+<td style="text-align: right;">−0.093 ± 0.009</td>
+</tr>
+<tr>
+<td style="text-align: right;">8.71</td>
+<td style="text-align: right;">−0.179 ± 0.011</td>
+<td style="text-align: right;">−0.177 ± 0.010</td>
+<td style="text-align: right;">−0.159 ± 0.015</td>
+<td style="text-align: right;">−0.156 ± 0.016</td>
+<td style="text-align: right;">−0.166 ± 0.015</td>
+</tr>
+<tr>
+<td style="text-align: right;">11.61</td>
+<td style="text-align: right;">−0.185 ± 0.008</td>
+<td style="text-align: right;">−0.216 ± 0.014</td>
+<td style="text-align: right;">−0.219 ± 0.020</td>
+<td style="text-align: right;">−0.224 ± 0.022</td>
+<td style="text-align: right;">−0.239 ± 0.020</td>
+</tr>
+<tr>
+<td style="text-align: right;">17.41</td>
+<td style="text-align: right;">−0.210 ± 0.006</td>
+<td style="text-align: right;">−0.291 ± 0.023</td>
+<td style="text-align: right;">−0.324 ± 0.032</td>
+<td style="text-align: right;">−0.338 ± 0.034</td>
+<td style="text-align: right;">−0.360 ± 0.033</td>
+</tr>
+</tbody>
+</table></div>
+<p>At G = 20 dB, the reinforcement alone reproduced the reduction to within 0.022 at every delay. At this gain, most of the decrease therefore reflects the time difference between the reinforcement and the reference. At G = 6 dB, by contrast, the direct sound accounted for most of the reduction at short delays (0.119 vs. 0.008 at 1.45 ms), consistent with comb filtering between contributions of comparable level.</p>
+<p>Mean ΔMBSTOI relative to UNPROC with symmetric leakage and no reinforcement delay (Fig. 3 of the paper, right), averaged as above.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table in S8"><table>
 
-    <div class="attention-grid">
-      <div>
-        <h3>Analytical attention width</h3>
-        <p>Through 120°, σ = 0.39982Δ. Above 120°, the circular optimum bends below 0.4: 57.3° at 150° separation and 59.4° at 180°.</p>
-      </div>
-      <table class="data-table">
-        <caption>σ by angular source separation</caption>
-        <thead><tr><th scope="col">Δ</th><th scope="col">σ</th><th scope="col">σ/Δ</th></tr></thead>
-        <tbody>
-          <tr><td>60°</td><td>24.0°</td><td>0.400</td></tr>
-          <tr><td>120°</td><td>48.0°</td><td>0.400</td></tr>
-          <tr><td>150°</td><td>57.3°</td><td>0.382</td></tr>
-          <tr><td>180°</td><td>59.4°</td><td>0.330</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small-source">Values: <a href="https://github.com/joaocolombari/tiresias_aar_benchmark/blob/4be6c28f5015fdd5a53d07fab09f487bfedb393d/results/jaes-2026-12-10/metrics/sigma_policy_by_separation.csv"><code>sigma_policy_by_separation.csv</code></a>; implementation: <a href="https://github.com/joaocolombari/tiresias_aar_benchmark/blob/4be6c28f5015fdd5a53d07fab09f487bfedb393d/src/aar_benchmark/sigma_experiment.py"><code>sigma_experiment.py</code></a>.</p>
-  </section>
+<thead>
+<tr>
+<th scope="col" style="text-align: right;">Leakage SDR (dB)</th>
+<th scope="col" style="text-align: right;">G = 6 dB</th>
+<th scope="col" style="text-align: right;">G = 10 dB</th>
+<th scope="col" style="text-align: right;">G = 15 dB</th>
+<th scope="col" style="text-align: right;">G = 20 dB</th>
+<th scope="col" style="text-align: right;">Reinforcement alone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">∞</td>
+<td style="text-align: right;">+0.103 ± 0.012</td>
+<td style="text-align: right;">+0.150 ± 0.019</td>
+<td style="text-align: right;">+0.190 ± 0.025</td>
+<td style="text-align: right;">+0.215 ± 0.029</td>
+<td style="text-align: right;">+0.249 ± 0.034</td>
+</tr>
+<tr>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">+0.102 ± 0.012</td>
+<td style="text-align: right;">+0.149 ± 0.018</td>
+<td style="text-align: right;">+0.188 ± 0.025</td>
+<td style="text-align: right;">+0.212 ± 0.029</td>
+<td style="text-align: right;">+0.245 ± 0.034</td>
+</tr>
+<tr>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">+0.100 ± 0.011</td>
+<td style="text-align: right;">+0.145 ± 0.018</td>
+<td style="text-align: right;">+0.182 ± 0.024</td>
+<td style="text-align: right;">+0.206 ± 0.028</td>
+<td style="text-align: right;">+0.237 ± 0.032</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">+0.092 ± 0.011</td>
+<td style="text-align: right;">+0.132 ± 0.016</td>
+<td style="text-align: right;">+0.166 ± 0.021</td>
+<td style="text-align: right;">+0.187 ± 0.024</td>
+<td style="text-align: right;">+0.215 ± 0.029</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">+0.067 ± 0.008</td>
+<td style="text-align: right;">+0.096 ± 0.011</td>
+<td style="text-align: right;">+0.120 ± 0.014</td>
+<td style="text-align: right;">+0.134 ± 0.016</td>
+<td style="text-align: right;">+0.152 ± 0.019</td>
+</tr>
+<tr>
+<td style="text-align: right;">7.5</td>
+<td style="text-align: right;">+0.056 ± 0.006</td>
+<td style="text-align: right;">+0.080 ± 0.009</td>
+<td style="text-align: right;">+0.099 ± 0.011</td>
+<td style="text-align: right;">+0.110 ± 0.013</td>
+<td style="text-align: right;">+0.124 ± 0.015</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">+0.042 ± 0.005</td>
+<td style="text-align: right;">+0.059 ± 0.007</td>
+<td style="text-align: right;">+0.072 ± 0.008</td>
+<td style="text-align: right;">+0.080 ± 0.009</td>
+<td style="text-align: right;">+0.090 ± 0.010</td>
+</tr>
+<tr>
+<td style="text-align: right;">2.5</td>
+<td style="text-align: right;">+0.023 ± 0.003</td>
+<td style="text-align: right;">+0.032 ± 0.004</td>
+<td style="text-align: right;">+0.039 ± 0.004</td>
+<td style="text-align: right;">+0.044 ± 0.005</td>
+<td style="text-align: right;">+0.049 ± 0.005</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 0 dB both VSOs contain the same mixture, so the output equals the unprocessed mixture scaled by a common gain.</p>
+<h3 id="changing-the-timing-of-the-clean-reference">Changing the timing of the clean reference</h3>
+<p>Table 2 uses the full 4 s. For the paired comparison below, we discarded the first 768 samples (17.41 ms) from every output and from UNPROC to give all delays the same analysis interval. This accounts for the small differences from Table 2. With the direct reference we compared output sample n with target sample n. With the delayed reference we compared the <strong>same output</strong> with target sample n − D at both ears. UNPROC retained the direct reference throughout. We evaluated both choices for each scene without selecting the higher score.</p>
+<p>At 20 dB peak gain, we averaged the 23 placements of B (12 separations) within each pair with the listener facing A. Values are means across six pairs. The paired change is delayed minus direct (mean ± SEM). The last two columns give the loss relative to perfect separation at the same delay and with the same reference. Networks used FP32 and MASK used FP64.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table in S8"><table>
 
-  <section id="listen" class="section demo-section" aria-labelledby="listen-title">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">Demonstration</p>
-        <h2 id="listen-title">Hear the direct and reinforced paths</h2>
-        <p class="section-lede">Use stereo headphones. Start the scene, switch between <strong>Direct mixture</strong> and <strong>Reinforced</strong>, then change the reinforcement delay and gain. A/B is not loudness-matched: at G &gt; 0 the reinforced path is intentionally louder.</p>
-      </div>
+<thead>
+<tr>
+<th scope="col">Separator</th>
+<th scope="col" style="text-align: right;">ΔMBSTOI direct</th>
+<th scope="col" style="text-align: right;">ΔMBSTOI delayed</th>
+<th scope="col" style="text-align: right;">Paired change</th>
+<th scope="col" style="text-align: right;">Loss direct</th>
+<th scope="col" style="text-align: right;">Loss delayed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MASK-N64</td>
+<td style="text-align: right;">0.021</td>
+<td style="text-align: right;">0.034</td>
+<td style="text-align: right;">+0.013 ± 0.002</td>
+<td style="text-align: right;">0.174</td>
+<td style="text-align: right;">0.177</td>
+</tr>
+<tr>
+<td>MASK-N128</td>
+<td style="text-align: right;">0.011</td>
+<td style="text-align: right;">0.055</td>
+<td style="text-align: right;">+0.044 ± 0.005</td>
+<td style="text-align: right;">0.147</td>
+<td style="text-align: right;">0.157</td>
+</tr>
+<tr>
+<td>MASK-N512</td>
+<td style="text-align: right;">-0.218</td>
+<td style="text-align: right;">0.067</td>
+<td style="text-align: right;">+0.285 ± 0.034</td>
+<td style="text-align: right;">0.088</td>
+<td style="text-align: right;">0.142</td>
+</tr>
+<tr>
+<td>NET-RAW</td>
+<td style="text-align: right;">0.185</td>
+<td style="text-align: right;">0.200</td>
+<td style="text-align: right;">+0.016 ± 0.001</td>
+<td style="text-align: right;">0.011</td>
+<td style="text-align: right;">0.011</td>
+</tr>
+<tr>
+<td>SMALL-RAW</td>
+<td style="text-align: right;">0.176</td>
+<td style="text-align: right;">0.191</td>
+<td style="text-align: right;">+0.015 ± 0.001</td>
+<td style="text-align: right;">0.020</td>
+<td style="text-align: right;">0.020</td>
+</tr>
+<tr>
+<td>SMALL-RAW-JIT4</td>
+<td style="text-align: right;">0.168</td>
+<td style="text-align: right;">0.183</td>
+<td style="text-align: right;">+0.015 ± 0.001</td>
+<td style="text-align: right;">0.027</td>
+<td style="text-align: right;">0.028</td>
+</tr>
+<tr>
+<td>SMALL-RAW-L16</td>
+<td style="text-align: right;">0.189</td>
+<td style="text-align: right;">0.190</td>
+<td style="text-align: right;">+0.001 ± 0.000</td>
+<td style="text-align: right;">0.023</td>
+<td style="text-align: right;">0.023</td>
+</tr>
+<tr>
+<td>SMALL-REF-L16</td>
+<td style="text-align: right;">0.190</td>
+<td style="text-align: right;">0.191</td>
+<td style="text-align: right;">+0.001 ± 0.000</td>
+<td style="text-align: right;">0.022</td>
+<td style="text-align: right;">0.022</td>
+</tr>
+<tr>
+<td>SMALL-REF-JIT4-L16</td>
+<td style="text-align: right;">0.186</td>
+<td style="text-align: right;">0.187</td>
+<td style="text-align: right;">+0.001 ± 0.000</td>
+<td style="text-align: right;">0.026</td>
+<td style="text-align: right;">0.026</td>
+</tr>
+</tbody>
+</table></div>
+<p>With perfect separation at 17.41 ms over the 18 separations of Fig. 3, mean ΔMBSTOI changed from −0.129 to 0.209 at 20 dB and from −0.109 to −0.114 at 6 dB. With the delayed reference, the reinforcement alone at 20 dB yielded 0.248 at both 0 and 17.41 ms.</p>
+<p>For the 11 separations of the leakage experiment, we also retained the estimate of A and obtained B by subtracting that estimate from the mixture before applying the common delay. At 20 dB with the listener facing A, the largest absolute change in mean ΔMBSTOI from symmetric leakage was below 0.001 across separations, SDRs, delays and both references. In this geometry B receives little additional gain. With the delayed reference, the lowest mean at positive SDR was 0.034 (60°, 2.5 dB, 17.41 ms).</p>
+<figure class="plot" id="fig-4">
+<a href="figures/paper_fig4_leakage_delay.pdf" aria-label="Open Figure 4 as PDF">
+<img src="figures/paper_fig4_leakage_delay.png" width="1039" height="559" loading="lazy" alt="Mean ΔMBSTOI with the reference timed to the direct sound. Black contours show zero improvement over UNPROC."></a>
+<figcaption><a href="figures/paper_fig4_leakage_delay.pdf">Fig. 4 · PDF</a> Mean ΔMBSTOI with the reference timed to the direct sound. Black contours show zero improvement over UNPROC.</figcaption></figure></section><section id="s9" class="study"><h2><a href="#s9">S9.</a> Head rotation and the timing of gain changes</h2>
+<p>The listener faced B for 0.5 s, turned toward A at constant speed and then remained facing A. We included turns lasting at most 3 s. We scored the entire 4 s and the interval from movement onset through 0.5 s after arrival, extending the latter to at least 0.6 s. Both scores use A as the target throughout. The entries below are paired changes in MBSTOI relative to instantaneous control at 120°/s (mean ± SEM across pairs). Only the orientation used to set the gains was delayed.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table in S9"><table>
 
-      <div class="demo-shell">
-        <div class="board">
-          <div class="scene">
-            <div class="stagehead"><h3>Spatial scene</h3><span id="stageInfo">Δ 60° · σ 24.0°</span></div>
-            <canvas id="stage" aria-label="Top-down view of the listener, Source A (target), Source B (interferer), head orientation, and the attention lobe centered on the head. Adjust the angles with the controls when free placement is selected."></canvas>
-            <div class="legend" aria-label="Scene legend">
-              <span><i class="target"></i>Source A · target</span>
-              <span><i class="other"></i>Source B · interferer</span>
-              <span><i class="listener"></i>Head</span>
-            </div>
-          </div>
+<thead>
+<tr>
+<th scope="col">Separation</th>
+<th scope="col" style="text-align: right;">Pairs</th>
+<th scope="col" style="text-align: right;">Transition, 40 ms</th>
+<th scope="col" style="text-align: right;">Transition, 80 ms</th>
+<th scope="col" style="text-align: right;">Transition, 200 ms</th>
+<th scope="col" style="text-align: right;">Full 4 s, 200 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10°</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">-0.087 ± 0.010</td>
+<td style="text-align: right;">-0.161 ± 0.026</td>
+<td style="text-align: right;">-0.413 ± 0.087</td>
+<td style="text-align: right;">-0.041 ± 0.014</td>
+</tr>
+<tr>
+<td>20°</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">-0.044 ± 0.010</td>
+<td style="text-align: right;">-0.088 ± 0.020</td>
+<td style="text-align: right;">-0.362 ± 0.074</td>
+<td style="text-align: right;">-0.044 ± 0.013</td>
+</tr>
+<tr>
+<td>30°</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">-0.033 ± 0.011</td>
+<td style="text-align: right;">-0.082 ± 0.028</td>
+<td style="text-align: right;">-0.270 ± 0.072</td>
+<td style="text-align: right;">-0.039 ± 0.011</td>
+</tr>
+<tr>
+<td>60°</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">-0.034 ± 0.007</td>
+<td style="text-align: right;">-0.072 ± 0.013</td>
+<td style="text-align: right;">-0.188 ± 0.023</td>
+<td style="text-align: right;">-0.042 ± 0.005</td>
+</tr>
+<tr>
+<td>90°</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">-0.029 ± 0.005</td>
+<td style="text-align: right;">-0.060 ± 0.010</td>
+<td style="text-align: right;">-0.165 ± 0.027</td>
+<td style="text-align: right;">-0.046 ± 0.007</td>
+</tr>
+<tr>
+<td>120°</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">-0.024 ± 0.004</td>
+<td style="text-align: right;">-0.050 ± 0.009</td>
+<td style="text-align: right;">-0.129 ± 0.017</td>
+<td style="text-align: right;">-0.046 ± 0.006</td>
+</tr>
+<tr>
+<td>180°</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">-0.016 ± 0.002</td>
+<td style="text-align: right;">-0.031 ± 0.003</td>
+<td style="text-align: right;">-0.077 ± 0.009</td>
+<td style="text-align: right;">-0.039 ± 0.006</td>
+</tr>
+</tbody>
+</table></div>
+<p>The runs for pair 01 (p096 and p097) at 10° and 20° did not complete. The MBSTOI calculation encountered too few frames in a transition window. Both averages at each of these separations therefore use the same five remaining pairs at every speed and delay. All other evaluated single turns use six pairs. Short windows contain few MBSTOI analysis segments. The two window lengths quantify the sensitivity of the score to the observation interval.</p>
+<p>For repeated rotations, the listener started at −φ/2 and reversed direction at each endpoint. At 10° and 120°/s the period is 167 ms. A delay close to one period can therefore give almost the same gains as instantaneous control. At 200 ms, the change in level-matched ΔHASPI over 4 s ranged from −0.027 to +0.023 across hearing profiles, velocities and the five separations tested.</p>
+</section><section id="s10" class="study"><h2><a href="#s10">S10.</a> Binaural cues in the estimated voice</h2>
+<p>We compensated the common delivery delay and compared the estimate of A with its clean binaural image using a 1,024-sample Hann window and a 256-sample hop. We retained bins where the power of A summed over both ears exceeded that of B by more than 10 dB and was within 40 dB of the peak for A. We averaged the absolute interaural level difference (ILD) error across these bins. From 100 to 1,500 Hz we divided the absolute wrapped interaural phase error by 2πf to estimate the absolute ITD error at frequency f. Values below describe the estimated signal before reinforcement. They do not measure perceived direction.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table in S10"><table>
 
-          <div class="controls">
-            <h3>Listening conditions</h3>
-            <div class="control">
-              <label for="scene">Scene</label>
-              <select id="scene">
-                <option value="front">On axis · Source B right</option>
-                <option value="offset">Look error · 10°</option>
-                <option value="left">On axis · Source B left</option>
-                <option value="free">Free placement · oracle only</option>
-              </select>
-              <p class="hint" id="modeNote">Pre-rendered causal-separator scene · fixed look direction · no head-orientation input.</p>
-            </div>
-
-            <div class="control">
-              <label for="model">Reinforcement estimator</label>
-              <select id="model">
-                <option>SMALL-RAW</option>
-                <option>NET-RAW</option>
-                <option>SMALL-RAW-JIT4</option>
-                <option>SMALL-RAW-L16</option>
-                <option>SMALL-REF-L16</option>
-                <option>SMALL-REF-JIT4-L16</option>
-                <option>MASK-N64</option>
-                <option>MASK-N128</option>
-                <option>MASK-N512</option>
-                <option value="oracle">Oracle · isolated images</option>
-              </select>
-              <p class="hint">Six causal networks and the conventional spatial mask (MASK, windows of 64, 128 and 512 samples, delivered 96, 192 and 768 samples late) are available in the fixed scenes. MASK uses the templates of 0° for A and of the true direction of B. Free placement uses the oracle only; the separators are not rotated or moved to arbitrary positions.</p>
-            </div>
-
-            <div class="control">
-              <label for="gain">Gain ceiling G <output id="gainVal">20 dB</output></label>
-              <input id="gain" type="range" min="0" max="20" step="1" value="20">
-              <div class="bounds"><span>0 dB</span><span>20 dB</span></div>
-              <p class="hint">Fixed network scenes use the nominal ceiling g = 10<sup>G/20</sup>; free placement applies the attention-weighted g<sub>j</sub> = 10<sup>G a<sub>j</sub>/20</sup>. No automatic equalization.</p>
-            </div>
-
-            <div class="control">
-              <label for="delay">Reinforcement delay</label>
-              <select id="delay"></select>
-              <p class="hint">The direct mixture stays on its own clock; this delay applies only to the reinforcement.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="transport">
-          <button id="play" class="play"><span id="playIcon" aria-hidden="true">▶</span> <span id="playText">Play scene</span></button>
-          <div class="timeline">
-            <label class="sr" for="seek">Playback position</label>
-            <input type="range" id="seek" min="0" max="1000" value="0" step="1">
-            <span id="clock">0:00 / 0:05</span>
-          </div>
-          <div class="switch" role="group" aria-label="Compare signal paths">
-            <button id="direct" aria-pressed="false">Direct mixture</button>
-            <button id="enhanced" aria-pressed="true">Reinforced</button>
-          </div>
-        </div>
-        <div class="status"><span id="status" role="status">Ready · stereo headphones recommended</span><span>44.1 kHz · binaural · prediction companion</span></div>
-
-        <div class="geometry">
-          <div>
-            <h3>Scene geometry <span class="small-label">oracle only</span></h3>
-            <p id="geoHelp">Pre-rendered network scenes keep the head and sources fixed. Free rotation and arbitrary positions are available only with the oracle.</p>
-          </div>
-          <div class="angles">
-            <label>Head yaw <output id="headVal"></output><input id="head" type="range" min="-180" max="180" step="5" value="0"></label>
-            <label>Source A <output id="targetVal"></output><input id="target" type="range" min="-180" max="180" step="5" value="0"></label>
-            <label>Source B <output id="interfererVal"></output><input id="interferer" type="range" min="-180" max="180" step="5" value="60"></label>
-          </div>
-        </div>
-      </div>
-
-      <p class="demo-note">The demonstration uses synthetic English speech (CMU Flite) and MIT KEMAR normal-pinna HRIRs. The article's predictions use six EARS dyads and MMHR KEMAR HRIRs. The two sets are not level-matched and are not a substitute for the paper's evaluation.</p>
-    </div>
-  </section>
-
-  <section id="results" class="section results-section" aria-labelledby="results-title">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">Results</p>
-        <h2 id="results-title">What the predictions show</h2>
-        <p class="section-lede">Each figure states its separation, gain, head condition, dyads, and data source.</p>
-      </div>
-
-      <article class="result">
-        <header class="result-head">
-          <p class="fig-number">Figure 2</p>
-          <h3>The analytical attention width tracks the MBSTOI optimum without delay</h3>
-          <p>Without delay, the best fixed width was 38° in all six folds. Mean ΔMBSTOI was 0.118 with this width, 0.154 with the analytical width and 0.155 with widths selected separately for each separation. These plots use the direct sound as the time reference.</p>
-        </header>
-        <figure class="figure">
-          <a href="figures/paper_fig2_sigma_policy_delay.pdf" aria-label="Open Figure 2 as PDF">
-            <img src="figures/paper_fig2_sigma_policy_delay.png" alt="Three heat maps of mean delta MBSTOI over Gaussian width and angular separation at reinforcement delays of 0, 4.35 and 8.71 ms. White circles mark the width maximizing MBSTOI and a dashed line the width maximizing the improvement in TIR." width="1039" height="559" loading="lazy">
-          </a>
-          <figcaption>
-            <p class="fig-number">Figure 2</p>
-            <p class="fig-title">Gaussian width and reinforcement delay.</p>
-            <p>Fig. 2 of the paper. Mean ΔMBSTOI over head orientations and six pairs of talkers for perfect separation at G = 20 dB. The dashed line and white circles indicate the widths maximizing the mean improvement in TIR and MBSTOI, respectively.</p>
-            <p class="fig-source">Source: benchmark run <code>jaes_005</code> (branch <a href="https://github.com/joaocolombari/tiresias_aar_benchmark/tree/codex/jaes-spatial-benchmark"><code>codex/jaes-spatial-benchmark</code></a>). Model prediction, not a listening test. <a href="figures/paper_fig2_sigma_policy_delay.pdf">PDF</a>.</p>
-          </figcaption>
-        </figure>
-      </article>
-
-      <article class="result">
-        <header class="result-head">
-          <p class="fig-number">Figure 3</p>
-          <h3>Leakage and delay together</h3>
-          <p>With the direct sound as time reference, the zero-improvement contour moves to shorter delays as leakage increases. With the reference delayed together with the reinforcement, the mean improvement remained positive at every tested SDR above 0 dB, all delays and all separations (Sec. S8). Replacing the symmetric estimate of B by the delayed mixture minus the estimate of A changed the mean by at most 0.001.</p>
-        </header>
-        <figure class="figure">
-          <a href="figures/paper_fig4_leakage_delay.pdf" aria-label="Open Figure 3 as PDF">
-            <img src="figures/paper_fig4_leakage_delay.png" alt="Three heat maps of mean delta MBSTOI over reinforcement delay and leakage SDR at 10, 90 and 180 degrees, with black contours of zero improvement." width="1039" height="559" loading="lazy">
-          </a>
-          <figcaption>
-            <p class="fig-number">Figure 3</p>
-            <p class="fig-title">Leakage and reinforcement delay.</p>
-            <p>Fig. 4 of the paper. Mean ΔMBSTOI across six pairs of talkers at G = 20 dB with the direct sound as time reference. Black contours indicate zero improvement over UNPROC, interpolated between the tested conditions. Both axes use equal spacing between tested values.</p>
-            <p class="fig-source">Source: benchmark run <code>jaes_005</code> (branch <a href="https://github.com/joaocolombari/tiresias_aar_benchmark/tree/codex/jaes-spatial-benchmark"><code>codex/jaes-spatial-benchmark</code></a>). Model prediction, not a listening test. <a href="figures/paper_fig4_leakage_delay.pdf">PDF</a>.</p>
-          </figcaption>
-        </figure>
-      </article>
-
-      <article class="result">
-        <header class="result-head">
-          <p class="fig-number">Figure 4</p>
-          <h3>Speech separation with the listener facing the target</h3>
-          <p>Increasing the window length improved the equivalent SDR of the spatial mask. At 17.41 ms, the same output yielded mean ΔMBSTOI of −0.218 with the direct reference and +0.067 with the delayed reference on a common analysis interval (Sec. S8).</p>
-        </header>
-        <figure class="figure">
-          <a href="figures/figS4_separators_by_separation.pdf">
-            <img src="figures/figS4_separators_by_separation.png" alt="Two panels of mean change in MBSTOI over angular separation: left, six neural networks with perfect separation at 0, 24 and 96 samples of delay; right, the spatial mask at three window lengths with perfect separation at the corresponding delays." loading="lazy">
-          </a>
-          <a href="figures/figS5_separators_leakage.pdf">
-            <img src="figures/figS5_separators_leakage.png" alt="Mean change in MBSTOI versus equivalent SDR for all separators against symmetric leakage without delay, with the networks enlarged in the right panel." loading="lazy">
-          </a>
-          <figcaption>
-            <p>Figs. S4 and S5. Peak gain of 20 dB, MASK in FP64 and networks in FP32. In Fig. S4, the solid black curve represents perfect separation without delay and the dotted curves perfect separation at each separator's delay. In Fig. S5, the gray curve represents symmetric leakage without reinforcement delay. Shading and error bars indicate ±1 SEM across six pairs of talkers.</p>
-            <p class="fig-source"><a href="network_results.csv">Separator scores (CSV)</a></p>
-          </figcaption>
-        </figure>
-      </article>
-    </div>
-  </section>
-
-  <section id="methods" class="section wrap" aria-labelledby="methods-title">
-    <div class="section-head">
-      <p class="kicker">Methods and material</p>
-      <h2 id="methods-title">Conditions, limits, and sources</h2>
-      <p><a href="SUPPLEMENT.md">Supplementary methods and results (Markdown)</a> · <a href="network_results.csv" download>Separator scores (CSV)</a> · <a href="network_quantization.csv" download>Precision comparison (CSV)</a></p>
-      <details id="oracle">
-        <summary>S5. Boundary conditions of Figs. 4 and 5 of the paper (Figs. S1–S3)</summary>
-        <p>Peak gain of 20 dB. Panels (a) give the change relative to the unprocessed mixture (UNPROC); panels (b) give the change relative to perfect separation without reinforcement delay (ORACLE₀). Shaded areas indicate ±1 SEM across six pairs of talkers.</p>
-        <figure class="figure">
-          <a href="figures/figS1a_delay_vs_unproc.pdf"><img src="figures/figS1a_delay_vs_unproc.png" loading="lazy" alt="Fig. S1(a). Effect of reinforcement delay on MBSTOI with perfect separation at 10°, 90° and 180°, relative to UNPROC. Open PDF."></a>
-          <figcaption>Fig. S1(a). Effect of reinforcement delay on MBSTOI with perfect separation at 10°, 90° and 180°, relative to UNPROC.</figcaption>
-        </figure>
-        <figure class="figure">
-          <a href="figures/figS1b_delay_vs_oracle0.pdf"><img src="figures/figS1b_delay_vs_oracle0.png" loading="lazy" alt="Fig. S1(b). The same conditions relative to ORACLE₀. Open PDF."></a>
-          <figcaption>Fig. S1(b). The same conditions relative to ORACLE₀.</figcaption>
-        </figure>
-        <figure class="figure">
-          <a href="figures/figS2a_leakage_vs_unproc.pdf"><img src="figures/figS2a_leakage_vs_unproc.png" loading="lazy" alt="Fig. S2(a). Effect of symmetric leakage on MBSTOI at the same three separations with no reinforcement delay, relative to UNPROC. Open PDF."></a>
-          <figcaption>Fig. S2(a). Effect of symmetric leakage on MBSTOI at the same three separations with no reinforcement delay, relative to UNPROC.</figcaption>
-        </figure>
-        <figure class="figure">
-          <a href="figures/figS2b_leakage_vs_oracle0.pdf"><img src="figures/figS2b_leakage_vs_oracle0.png" loading="lazy" alt="Fig. S2(b). The same conditions relative to ORACLE₀. Open PDF."></a>
-          <figcaption>Fig. S2(b). The same conditions relative to ORACLE₀.</figcaption>
-        </figure>
-        <figure class="figure">
-          <a href="figures/figS3_haspi_leakage_vs_oracle0.pdf"><img src="figures/figS3_haspi_leakage_vs_oracle0.png" loading="lazy" alt="Fig. S3. Effect of symmetric leakage on HASPI relative to ORACLE₀, averaged over five separations with no reinforcement delay, before (left) and after (right) level matching. Fig. 5 of the paper gives the change relative to UNPROC. Open PDF."></a>
-          <figcaption>Fig. S3. Effect of symmetric leakage on HASPI relative to ORACLE₀, averaged over five separations with no reinforcement delay, before (left) and after (right) level matching. Fig. 5 of the paper gives the change relative to UNPROC.</figcaption>
-        </figure>
-      </details>
-      <p class="section-lede">The page keeps the article's computational scope explicit. The listening demonstration is an illustration of the signal paths; it is not the perceptual experiment.</p>
-    </div>
-
-    <div class="methods-grid">
-      <div>
-        <h3>Evaluation</h3>
-        <p>Six speaker-disjoint EARS dyads (regular style, 4 s), MMHR KEMAR HRIRs, target and interferer at equal level. Delay, leakage, and network stages place the head on the target; the attention-width surface integrates head orientation over its prescribed grid. G = 20 dB nominal, with no automatic gain equalization.</p>
-        <h3>Metric</h3>
-        <p>MBSTOI with the clean target on the direct-path clock as the reference. ΔMBSTOI is reported against the unprocessed scene, and against ORACLE0 (ideal separation, zero estimate delay) where stated. Intervals are ±1 SEM across dyads. These are model predictions, not subjective test results.</p>
-        <h3>Geometry and validity</h3>
-        <p>The six trained networks are evaluated head-on-target in fixed look directions. The paper reports sensitivity to direction error; this page does not extend the networks to arbitrary geometry. Only the oracle mode exposes free horizontal rotation, and the scene labels that mode explicitly.</p>
-      </div>
-      <div>
-        <h3>Demonstration and article data</h3>
-        <p>The demonstration uses CMU Flite synthetic speech and MIT KEMAR normal-pinna HRIRs, with the checkpoints pinned in <code>tools/render.py</code>. The article predictions use EARS speech and MMHR KEMAR HRIRs. Samples, levels, and absolute scores are therefore not directly comparable.</p>
-        <h3>Levels</h3>
-        <p>The reinforced path is intentionally louder at G &gt; 0; A/B is not loudness-matched. A fixed −2 dBFS safety limiter after the bus prevents hard clipping in extreme free placements and does not equalize the paths. The direct mixture is never delayed.</p>
-        <h3>Version</h3>
-        <p>Figures 1–4 and the supplementary material: benchmark run <code>jaes_005</code>, as in the paper. Width table and demonstration parameters: run 383ae15, config SHA-256 4884f9ea…e537, results commit 4be6c28, model submodule 8a3dfd5, joint decisions of 9 December 2026. The delay grid is 0/64/96/192/256/384/512/768 samples at 44.1 kHz, with each model's native delivery time added where it is earlier.</p>
-      </div>
-    </div>
-
-    <div class="platform-block">
-      <figure class="platform-figure">
-        <img src="https://brianlahr.github.io/my-portfolio/jaes-aar/media/tiresias-board.jpg" alt="Photograph of the Tiresias REV-0 hearing-aid board beside a 1 BRL coin for scale." width="1600" height="1147" loading="lazy">
-        <figcaption>The Tiresias REV-0 board beside a 1 BRL coin. Photograph from the <a href="https://tiresias-web-gamma.vercel.app/">official Tiresias site</a>.</figcaption>
-      </figure>
-      <div>
-        <h3>The Tiresias platform</h3>
-        <p>Tiresias is an open-source hearing-aid platform from GMETA Audio at the Universidade de São Paulo. This study evaluates one function on that platform: directional reinforcement driven by head orientation and a causal target estimate. The demonstration is a browser companion, not device firmware.</p>
-        <p class="link-row"><a href="https://tiresias-web-gamma.vercel.app/">Tiresias project site</a> <a href="https://github.com/BrianLahr/my-portfolio/tree/main/jaes-aar">Page source</a></p>
-      </div>
-    </div>
-
-    <div class="source-lists">
-      <div>
-        <h3>Repositories and data</h3>
-        <ul class="link-list">
-          <li><a href="https://github.com/joaocolombari/tiresias_aar_benchmark/tree/4be6c28f5015fdd5a53d07fab09f487bfedb393d/results/jaes-2026-12-10">Benchmark results, run jaes-2026-12-10</a></li>
-          <li><a href="https://github.com/joaocolombari/tiresias_aar_benchmark/tree/4be6c28f5015fdd5a53d07fab09f487bfedb393d/results/jaes-2026-12-10/paper_figures">Paper figures</a> and <a href="https://github.com/joaocolombari/tiresias_aar_benchmark/blob/4be6c28f5015fdd5a53d07fab09f487bfedb393d/results/jaes-2026-12-10/provenance.json">provenance.json</a></li>
-          <li><a href="https://github.com/joaocolombari/tiresias_aar_benchmark/blob/4be6c28f5015fdd5a53d07fab09f487bfedb393d/docs/jaes/DECISOES_2026-12-09.md">Joint decisions, 9 December 2026</a></li>
-          <li><a href="https://github.com/BrianLahr/jaes-special-issue-nov26/tree/8a3dfd5100fc63ad6eccf3284a28e024648d8074">Neural experiments and checkpoints</a></li>
-          <li><a href="https://sound.media.mit.edu/resources/KEMAR.html">MIT KEMAR HRIRs</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Image credits</h3>
-        <ul class="link-list">
-          <li>Tiresias logo: <a href="https://tiresias-web-gamma.vercel.app/tiresias-icon-full.png"><code>tiresias-icon-full.png</code></a>, official project site.</li>
-          <li>Board photograph: <a href="https://tiresias-web-gamma.vercel.app/board-size.jpeg"><code>board-size.jpeg</code></a>, official project site; displayed as a 1600 px JPEG.</li>
-          <li>Figures 1–3: Figs. 3, 2 and 4 of the paper (benchmark run <code>jaes_005</code>). Figure 4: Figs. S4 and S5.</li>
-        </ul>
-      </div>
-    </div>
-
-    <details class="technical">
-      <summary>Signal model and audio implementation</summary>
-      <div>
-        <p>In a fixed scene, B plays <em>d</em>[n] + (g − 1) <em>z</em>[n − D], where <em>d</em> is the direct binaural mixture, <em>z</em> the target estimate (the isolated target for the oracle), <em>D</em> the selected reinforcement delay, and g = 10<sup>G/20</sup>. The direct term is never delayed.</p>
-        <p>In free placement, each isolated source j receives its own excess gain g<sub>j</sub> − 1 = 10<sup>G a<sub>j</sub>/20</sup> − 1; the reinforcement is the sum of the delayed isolated images. When the sources coincide, both receive full gain only if the head faces them, using the zero-width limit. The free scene uses the oracle for every pose; the six trained networks are used only in the fixed pre-rendered scenes.</p>
-        <p>Playback uses 45 ms crossfades for scene, model, pose, delay, and seek changes, and ramped wet gains for A/B and gain changes. The voices are CMU Flite (SLT and RMS); binaural filtering uses the normal-pinna KEMAR measurements of Bill Gardner and Keith Martin, MIT Media Lab, 1994. The REF models retain their stored blocking filters. The safety limiter is a fixed −2 dBFS stage after the bus.</p>
-        <p>The study is by João V. C. Carlet, Brian N. A. R. Lahr, Vinicius M. Pepino and Ben-Hur V. Borges. João V. C. Carlet and Brian N. A. R. Lahr prepared the interactive companion. The identity follows the Tiresias project, a GMETA Audio platform at the Universidade de São Paulo.</p>
-      </div>
-    </details>
-  </section>
+<thead>
+<tr>
+<th scope="col">Separator</th>
+<th scope="col" style="text-align: right;">ILD error at 0° (dB)</th>
+<th scope="col" style="text-align: right;">ITD error at 0° (µs)</th>
+<th scope="col" style="text-align: right;">At 4° (µs)</th>
+<th scope="col" style="text-align: right;">At 10° (µs)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MASK-N64</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">13.7</td>
+<td style="text-align: right;">13.4</td>
+<td style="text-align: right;">13.6</td>
+</tr>
+<tr>
+<td>MASK-N128</td>
+<td style="text-align: right;">0.46</td>
+<td style="text-align: right;">13.4</td>
+<td style="text-align: right;">12.5</td>
+<td style="text-align: right;">11.5</td>
+</tr>
+<tr>
+<td>MASK-N512</td>
+<td style="text-align: right;">0.46</td>
+<td style="text-align: right;">13.1</td>
+<td style="text-align: right;">12.2</td>
+<td style="text-align: right;">10.8</td>
+</tr>
+<tr>
+<td>NET-RAW</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">3.8</td>
+<td style="text-align: right;">48.2</td>
+<td style="text-align: right;">123.3</td>
+</tr>
+<tr>
+<td>SMALL-RAW</td>
+<td style="text-align: right;">0.43</td>
+<td style="text-align: right;">5.7</td>
+<td style="text-align: right;">52.9</td>
+<td style="text-align: right;">130.7</td>
+</tr>
+<tr>
+<td>SMALL-RAW-JIT4</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">8.2</td>
+<td style="text-align: right;">8.1</td>
+<td style="text-align: right;">92.6</td>
+</tr>
+<tr>
+<td>SMALL-RAW-L16</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">4.1</td>
+<td style="text-align: right;">53.5</td>
+<td style="text-align: right;">129.8</td>
+</tr>
+<tr>
+<td>SMALL-REF-L16</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">4.8</td>
+<td style="text-align: right;">51.3</td>
+<td style="text-align: right;">127.1</td>
+</tr>
+<tr>
+<td>SMALL-REF-JIT4-L16</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">5.9</td>
+<td style="text-align: right;">6.5</td>
+<td style="text-align: right;">102.2</td>
+</tr>
+</tbody>
+</table></div>
+<p>As a control, we calculated ideal ratio masks from clean target power divided by the sum of the two clean source powers. We either summed powers across ears before calculating the mask or calculated each ear's mask separately. With A at 0°, the shared mask gave slightly smaller mean ITD errors at all three window lengths (16.0, 14.5 and 12.7 µs versus 18.9, 16.4 and 13.1 µs for 64, 128 and 512 samples). The corresponding differences in mean ΔMBSTOI with the delayed reference were +0.003, +0.003 and −0.002.</p>
+</section><a href="#contents">↑ Back to contents</a></article></div>
 </main>
 
 <footer>
   <div class="wrap footer-inner">
     <div class="footer-brand">
-      <img src="https://brianlahr.github.io/my-portfolio/jaes-aar/media/tiresias-icon-full.png" alt="" width="28" height="28">
+      <img src="media/tiresias-icon-full.png" alt="" width="28" height="28">
       <span><strong>Tiresias</strong> · GMETA Audio</span>
     </div>
     <p>Head-Controlled Binaural Speech Enhancement in Augmented Auditory Reality · 2026</p>

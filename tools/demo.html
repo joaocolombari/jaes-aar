@@ -1,0 +1,147 @@
+  <section id="listen" class="section demo-section" aria-labelledby="listen-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Demonstration</p>
+        <h1 id="listen-title">Hear the direct and reinforced paths</h1>
+        <p class="section-lede">Use stereo headphones. Start the scene, switch between <strong>Direct mixture</strong> and <strong>Reinforced</strong>, then change the reinforcement delay and gain. A/B is not loudness-matched: at G &gt; 0 the reinforced path is intentionally louder.</p>
+      </div>
+
+      <div class="demo-shell">
+        <div class="board">
+          <div class="scene">
+            <div class="stagehead"><h3>Spatial scene</h3><span id="stageInfo">φ 60° · σ 24.0°</span></div>
+            <canvas id="stage" aria-label="Top-down view of the listener, Source A (target), Source B (interferer), head orientation, and the attention lobe centered on the head. Adjust the angles with the controls when free placement is selected."></canvas>
+            <div class="legend" aria-label="Scene legend">
+              <span><i class="target"></i>Source A · target</span>
+              <span><i class="other"></i>Source B · interferer</span>
+              <span><i class="listener"></i>Head</span>
+            </div>
+          </div>
+
+          <div class="controls">
+            <h3>Listening conditions</h3>
+            <div class="control">
+              <label for="scene">Scene</label>
+              <select id="scene">
+                <option value="front">On axis · Source B right</option>
+                <option value="offset">Look error · 10°</option>
+                <option value="left">On axis · Source B left</option>
+                <option value="free">Free placement · oracle only</option>
+              </select>
+              <p class="hint" id="modeNote">Pre-rendered causal-separator scene · fixed look direction · no head-orientation input.</p>
+            </div>
+
+            <div class="control">
+              <label for="model">Reinforcement estimator</label>
+              <select id="model">
+                <option>SMALL-RAW</option>
+                <option>NET-RAW</option>
+                <option>SMALL-RAW-JIT4</option>
+                <option>SMALL-RAW-L16</option>
+                <option>SMALL-REF-L16</option>
+                <option>SMALL-REF-JIT4-L16</option>
+                <option>MASK-N64</option>
+                <option>MASK-N128</option>
+                <option>MASK-N512</option>
+                <option value="oracle">Oracle · isolated images</option>
+              </select>
+              <p class="hint">Six causal networks and the conventional spatial mask (MASK, windows of 64, 128 and 512 samples, delivered 96, 192 and 768 samples late) are available in the fixed scenes. MASK uses the templates of 0° for A and of the true direction of B. Free placement uses the oracle only; the separators are not rotated or moved to arbitrary positions.</p>
+            </div>
+
+            <div class="control">
+              <label for="gain">Gain ceiling G <output id="gainVal">20 dB</output></label>
+              <input id="gain" type="range" min="0" max="20" step="1" value="20">
+              <div class="bounds"><span>0 dB</span><span>20 dB</span></div>
+              <p class="hint">Fixed network scenes use the nominal ceiling g = 10<sup>G/20</sup>; free placement applies the attention-weighted g<sub>j</sub> = 10<sup>G a<sub>j</sub>/20</sup>. No automatic equalization.</p>
+            </div>
+
+            <div class="control">
+              <label for="delay">Reinforcement delay</label>
+              <select id="delay"></select>
+              <p class="hint">The direct mixture stays on its own clock; this delay applies only to the reinforcement.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="transport">
+          <button id="play" class="play"><span id="playIcon" aria-hidden="true">▶</span> <span id="playText">Play scene</span></button>
+          <div class="timeline">
+            <label class="sr" for="seek">Playback position</label>
+            <input type="range" id="seek" min="0" max="1000" value="0" step="1">
+            <span id="clock">0:00 / 0:05</span>
+          </div>
+          <div class="switch" role="group" aria-label="Compare signal paths">
+            <button id="direct" aria-pressed="false">Direct mixture</button>
+            <button id="enhanced" aria-pressed="true">Reinforced</button>
+          </div>
+        </div>
+        <div class="status"><span id="status" role="status">Ready · stereo headphones recommended</span><span>44.1 kHz · binaural · prediction companion</span></div>
+
+        <div class="geometry">
+          <div>
+            <h3>Scene geometry <span class="small-label">oracle only</span></h3>
+            <p id="geoHelp">Pre-rendered network scenes keep the head and sources fixed. Free rotation and arbitrary positions are available only with the oracle.</p>
+          </div>
+          <div class="angles">
+            <label>Head yaw <output id="headVal"></output><input id="head" type="range" min="-180" max="180" step="5" value="0"></label>
+            <label>Source A <output id="targetVal"></output><input id="target" type="range" min="-180" max="180" step="5" value="0"></label>
+            <label>Source B <output id="interfererVal"></output><input id="interferer" type="range" min="-180" max="180" step="5" value="60"></label>
+          </div>
+        </div>
+      </div>
+
+      <p class="demo-note">The demonstration uses synthetic English speech (CMU Flite) and MIT KEMAR normal-pinna HRIRs. The article's predictions use six EARS dyads and MMHR KEMAR HRIRs. The two sets are not level-matched and are not a substitute for the paper's evaluation.</p>
+    </div>
+  </section>
+  <section id="model-section" class="section wrap" aria-labelledby="model-title">
+    <div class="section-head">
+      <p class="kicker">Model</p>
+      <h2 id="model-title">Direct sound, delayed reinforcement, and attention</h2>
+      <p class="section-lede">The direct binaural mixture reaches the listener on its own clock. The device estimates the attended source and adds a delayed, amplified copy. Head orientation decides how much reinforcement each source receives.</p>
+    </div>
+
+    <div class="model-grid">
+      <div class="model-text">
+        <p>The direct path is never delayed or equalized. It carries both talkers and preserves the natural arrival time of the scene. The reinforced path adds the target estimate, delayed by <em>D</em> and scaled by an excess gain.</p>
+        <p>The gain is set by the angular distance between the head direction and each source. A Gaussian attention lobe centered on the head gives the attended source full gain and applies less reinforcement to off-axis sources. For a source at angle <em>α</em>, <em>a</em> = exp(−α²/2σ²); the width σ is tied to the angular separation φ.</p>
+        <p>The paper fixes the analytical width near 0.4φ through 120° and uses an exact circular optimum above 120°, where the lobe starts to wrap around the head. See <a href="index.html#s7">S7 for the derivation</a>.</p>
+        <p>Two impairments compete with the benefit: the delay of the estimate and the leakage of the interferer into that estimate. See <a href="index.html#s8">S8 for the timing comparison</a>.</p>
+      </div>
+
+      <aside class="equation-panel" aria-label="Signal model">
+        <p class="eq-label">Signal at the ears</p>
+        <p class="eq">y[n] = d[n] + (g − 1) z[n − D]</p>
+        <p class="eq">g = 10<sup>G/20</sup>, G ≤ 20 dB</p>
+        <p class="eq">a<sub>j</sub> = exp(−α<sub>j</sub><sup>2</sup> / 2σ<sup>2</sup>)</p>
+        <p class="eq-note"><em>d</em> direct mixture · <em>z</em> target estimate · <em>D</em> reinforcement delay · <em>α</em> source angle from the head · σ attention width</p>
+      </aside>
+    </div>
+
+    <div class="attention-grid">
+      <div>
+        <h3>Analytical attention width</h3>
+        <p>Through 120°, σ = 0.39982φ. Above 120°, the circular optimum bends below 0.4: 57.3° at 150° separation and 59.4° at 180°.</p>
+      </div>
+      <table class="data-table">
+        <caption>σ by angular source separation</caption>
+        <thead><tr><th scope="col">φ</th><th scope="col">σ</th><th scope="col">σ/φ</th></tr></thead>
+        <tbody>
+          <tr><td>60°</td><td>24.0°</td><td>0.400</td></tr>
+          <tr><td>120°</td><td>48.0°</td><td>0.400</td></tr>
+          <tr><td>150°</td><td>57.3°</td><td>0.382</td></tr>
+          <tr><td>180°</td><td>59.4°</td><td>0.330</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+<section class="wrap demo-info">
+    <details class="technical">
+      <summary>Signal model and audio implementation</summary>
+      <div>
+        <p>In a fixed scene, the reinforced output is <em>d</em>[n] + (g − 1) <em>z</em>[n − D], where <em>d</em> is the direct binaural mixture, <em>z</em> the target estimate (the isolated target for the oracle), <em>D</em> the selected reinforcement delay, and g = 10<sup>G/20</sup>. The direct term is never delayed.</p>
+        <p>In free placement, each isolated source j receives its own excess gain g<sub>j</sub> − 1 = 10<sup>G a<sub>j</sub>/20</sup> − 1; the reinforcement is the sum of the delayed isolated images. When the sources coincide, both receive full gain only if the head faces them, using the zero-width limit. The free scene uses the oracle for every pose; the six trained networks are used only in the fixed pre-rendered scenes.</p>
+        <p>Playback uses 45 ms crossfades for scene, model, pose, delay, and seek changes, and ramped wet gains for A/B and gain changes. The voices are CMU Flite (SLT and RMS); binaural filtering uses the normal-pinna KEMAR measurements of Bill Gardner and Keith Martin, MIT Media Lab, 1994. The REF models retain their stored blocking filters. The safety limiter is a fixed −2 dBFS stage after the bus.</p>
+        <p>The study is by João V. C. Carlet, Brian N. A. R. Lahr, Vinicius M. Pepino and Ben-Hur V. Borges. João V. C. Carlet and Brian N. A. R. Lahr prepared the interactive companion. </p>
+      </div>
+    </details>
+  </section>

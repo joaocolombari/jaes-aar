@@ -1,11 +1,21 @@
-# JAES · Augmented Auditory Reality
+# JAES · Head-Controlled Binaural Speech Enhancement in Augmented Auditory Reality
 
-[Open the supplementary site](https://joaocolombari.github.io/jaes-aar/)
+- [Supplementary methods and results](https://joaocolombari.github.io/jaes-aar/)
+- [Interactive demonstration](https://joaocolombari.github.io/jaes-aar/demo.html)
+- [Data and reproducibility](https://joaocolombari.github.io/jaes-aar/data.html)
 
-Adapted from [Brian Lahr’s interactive companion](https://brianlahr.github.io/my-portfolio/jaes-aar/) for the study by Carlet, Lahr, Pepino and Borges. The [original site source](https://github.com/BrianLahr/my-portfolio/tree/main/jaes-aar) remains separate.
+The study is by João V. C. Carlet, Brian N. A. R. Lahr, Vinicius M. Pepino and Ben-Hur V. Borges. João and Brian prepared the listening demonstration. Its synthetic speech and MIT KEMAR responses are separate from the EARS and MMHR KEMAR benchmark.
 
-Read [Supplementary methods and results](SUPPLEMENT.md) for the speaker partitions, evaluation conditions and earlier experiments.
+## Editing and preview
 
-Serve this directory with `python3 -m http.server 8000` and open http://localhost:8000/ in a browser with Web Audio support. The listening examples illustrate the interaction. Numerical results should be read with their respective evaluation conditions.
+Edit the scientific content in SUPPLEMENT.md and the page templates in tools/. Run the following from this directory with Python 3 and Pandoc 3.13.
 
-Media and audio files are loaded from the original companion. Internet access is required. The data tables in this repository describe the integrated evaluation.
+```sh
+python3 tools/build.py
+python3 tools/check.py
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open http://127.0.0.1:8000/ and use stereo headphones. The Web Audio demonstration fetches the local files under assets/ over HTTP. GitHub Pages serves the generated HTML directly, so include index.html, demo.html and data.html when committing source changes. Math is rendered as native MathML.
+
+The article tables use jaes_005. The supplementary comparisons in data/ were aggregated for jaes_006, including the width and displacement reanalyses of jaes_005. Section IDs s1 through s10 are stable destinations for article references.
