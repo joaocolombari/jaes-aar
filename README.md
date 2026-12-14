@@ -18,7 +18,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open http://127.0.0.1:8000/ and use stereo headphones. The Web Audio demonstration fetches the local files under assets/ over HTTP. GitHub Pages serves the generated HTML directly, so include index.html, demo.html and data.html when committing source changes. Math is rendered as native MathML.
 
-The article tables use jaes_005. The repeated rotations, width policies and displacements use jaes_005. The sensitivity analyses listed under jaes_006 in data.html use the second campaign. Section IDs s1 through s11 are stable destinations for article references.
+Section IDs s1 through s11 are stable destinations for article references.
 
 ## Supplementary figures
 
