@@ -40,8 +40,8 @@ for name, doc in docs.items():
         if u.fragment:
             assert u.fragment in docs[dest].ids, u
 
-assert all('s'+str(i) in docs['index.html'].ids for i in range(1, 11))
-assert Path('index.html').read_text().count('<math ') == 2
+assert all('s'+str(i) in docs['index.html'].ids for i in range(1, 12))
+assert Path('index.html').read_text().count('<math ') == Path('SUPPLEMENT.md').read_text().splitlines().count('$$') // 2
 for key in re.findall(r"\$\('([^']+)'\)", Path('app.js').read_text()):
     assert key in docs['demo.html'].ids, key
 assets = Path('assets')

@@ -10,7 +10,7 @@ layout = Path('tools/layout.html').read_text()
 pages = {'index': 'Methods and results', 'demo': 'Interactive demonstration', 'data': 'Data and reproducibility'}
 sections = ['Speech material', 'Separators', 'Gaussian widths', 'Listening examples',
             'Leakage and delay', 'Equivalent SDR', 'Model and training',
-            'Time reference', 'Head rotation', 'Binaural cues']
+            'Time reference', 'Head rotation', 'Binaural cues', 'Statistics and data']
 
 
 def render(page, content, scripts=()):
@@ -51,6 +51,10 @@ def section(i, name, body):
             'S3': 'HASPI relative to ORACLE₀ before and after level matching.',
             'S4': 'Mean ΔMBSTOI by angular separation for the networks and MASK.',
             'S5': 'Equivalent SDR and ΔMBSTOI compared with symmetric leakage.',
+            'S6': 'Widths selected on five pairs and evaluated on the sixth at each reinforcement delay.',
+            'S7': 'Mean improvement in TIR divided by peak gain. Dots mark the optimal widths.',
+            'S8': 'Change in MBSTOI relative to instantaneous control during repeated rotations.',
+            'S9': 'Change in level-matched ΔHASPI during repeated rotations for NH, N3 and S2.',
         }[label]
         pattern = r'(<p>[^\n]*?href="figures/' + re.escape(path) + r'\.pdf".*?</p>)'
         html = re.sub(pattern, lambda match: match[1]+figure(path,label,caption), html, count=1)
@@ -68,7 +72,7 @@ def section(i, name, body):
 
 source = Path('SUPPLEMENT.md').read_text()
 parts = re.split(r'^## S(\d+)\. (.+)$', source, flags=re.M)
-assert parts[1::3] == [str(i) for i in range(1,11)]
+assert parts[1::3] == [str(i) for i in range(1,12)]
 toc = ''.join(f'<a href="#s{i}"><span>S{i}</span>{title}</a>' for i,title in enumerate(sections,1))
 article = ''.join(section(int(num), name, body) for num,name,body in zip(parts[1::3],parts[2::3],parts[3::3]))
 home = f"""
