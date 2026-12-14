@@ -1,4 +1,4 @@
-# JAES · Head-Controlled Binaural Speech Enhancement in Augmented Auditory Reality
+# JAES · Design Trade-Offs in Head-Controlled Augmented Auditory Reality: Selectivity, Latency, and Source Separation
 
 - [Supplementary methods and results](https://joaocolombari.github.io/jaes-aar/)
 - [Interactive demonstration](https://joaocolombari.github.io/jaes-aar/demo.html)

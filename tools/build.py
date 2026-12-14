@@ -78,7 +78,7 @@ article = ''.join(section(int(num), name, body) for num,name,body in zip(parts[1
 home = f"""
 <header class="paper-head"><div class="wrap intro">
 <div><p class="kicker">Journal of the Audio Engineering Society · Supplementary material</p>
-<h1>Head-Controlled Binaural Speech Enhancement in Augmented Auditory Reality</h1>
+<h1>Design Trade-Offs in Head-Controlled Augmented Auditory Reality: Selectivity, Latency, and Source Separation</h1>
 <p class="byline">João V. C. Carlet, Brian N. A. R. Lahr, Vinicius M. Pepino and Ben-Hur V. Borges</p>
 <p class="affiliation">University of São Paulo · São Carlos, Brazil</p></div>
 {figure('paper_fig1_aar','1','Listening geometry and reinforcement of the two voices.')}</div></header>
