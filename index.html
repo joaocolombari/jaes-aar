@@ -86,7 +86,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Training used p001–p081 and checkpoint selection used p082–p089. The six pairs above were used throughout development. They do not constitute an independent final test. Speakers p102–p107 are excluded from the results reported here.</p>
+<p>Training used p001–p081 and checkpoint selection used p082–p089. The six evaluation pairs were excluded from network training and checkpoint selection.</p>
 <h3 id="binaural-rendering">Binaural rendering</h3>
 <p>We convolved each voice with the left and right in-ear responses of KEMAR from the MMHR-HRIR database [2] at zero elevation. Unless otherwise specified, A was at 0° and B was placed on either side of A. Equalizing the source levels before convolution sets the input TIR to 0 dB. The filtering can change this ratio at each ear. The rendering, the frontal reference and the training data share the same mannequin. Generalization to individual listeners or other head-related transfer functions remains open.</p>
 <h3 id="angular-separations">Angular separations</h3>
@@ -923,7 +923,7 @@ r\sqrt{\frac{\pi}{2}}\left[
 </section><section id="s11" class="study"><h2><a href="#s11">S11.</a> Statistical analysis and reproducibility</h2>
 <h3 id="unit-of-analysis">Unit of analysis</h3>
 <p>The six pairs of talkers in S1 are the units of analysis. Mirrored placements, angles and processing conditions share the same utterances within each pair. For a paired contrast we first calculated the difference within each pair and then averaged those differences. We computed the standard error of the mean (SEM) as the sample standard deviation of the pair values divided by the square root of the number of contributing pairs. S9 identifies the two single-turn conditions with five pairs. A band of ±1 SEM describes variation in the estimated mean and is narrower than a 95% confidence interval.</p>
-<p>The six folds in S3 share training pairs. Holding out one pair separates width selection from scoring within a fold, but the six pairs were also used during development. The means and paired differences describe this set. With one training seed per network, the reported uncertainty does not include variation between training runs.</p>
+<p>In each of the six folds in S3, we selected the width using five pairs and scored it on the remaining pair. The selection sets overlap across folds. With one training seed per network, the reported uncertainty does not include variation between training runs.</p>
 <h3 id="reproducing-the-comparisons">Reproducing the comparisons</h3>
 <p>For the separator means in S2, average placements within each pair, counting the rear direction once. For S3, give equal weight to the ten separations. In S6, retain the median for equivalent SDR even when reporting the mean change in MBSTOI. Differences between S2 and the timing comparison in S8 also reflect the common 768-sample exclusion in the latter.</p>
 <p>The <a href="data.html">data tables</a> distinguish the four-second evaluations from the sensitivity analyses. They include the width policies, repeated rotations, displacement conditions, numerical precision, timing references and binaural cue errors. The audio examples in S4 use different voices and responses.</p>

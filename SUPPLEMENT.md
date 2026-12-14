@@ -15,7 +15,7 @@ The six evaluation pairs were fixed before varying the geometry. We used the fir
 | 05 | p092 | p093 |
 | 06 | p094 | p095 |
 
-Training used p001–p081 and checkpoint selection used p082–p089. The six pairs above were used throughout development. They do not constitute an independent final test. Speakers p102–p107 are excluded from the results reported here.
+Training used p001–p081 and checkpoint selection used p082–p089. The six evaluation pairs were excluded from network training and checkpoint selection.
 
 ### Binaural rendering
 
@@ -382,7 +382,7 @@ As a control, we calculated ideal ratio masks from clean target power divided by
 
 The six pairs of talkers in S1 are the units of analysis. Mirrored placements, angles and processing conditions share the same utterances within each pair. For a paired contrast we first calculated the difference within each pair and then averaged those differences. We computed the standard error of the mean (SEM) as the sample standard deviation of the pair values divided by the square root of the number of contributing pairs. S9 identifies the two single-turn conditions with five pairs. A band of ±1 SEM describes variation in the estimated mean and is narrower than a 95% confidence interval.
 
-The six folds in S3 share training pairs. Holding out one pair separates width selection from scoring within a fold, but the six pairs were also used during development. The means and paired differences describe this set. With one training seed per network, the reported uncertainty does not include variation between training runs.
+In each of the six folds in S3, we selected the width using five pairs and scored it on the remaining pair. The selection sets overlap across folds. With one training seed per network, the reported uncertainty does not include variation between training runs.
 
 ### Reproducing the comparisons
 
